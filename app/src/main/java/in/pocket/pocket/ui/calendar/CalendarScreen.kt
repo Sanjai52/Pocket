@@ -14,19 +14,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.KeyboardArrowRight
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -47,13 +43,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import `in`.marxen.pocket.R
-import `in`.marxen.pocket.ui.home.TransactionUi
+import `in`.marxen.pocket.ui.common.TransactionRow
 import `in`.marxen.pocket.ui.theme.PocketBeige
 import `in`.marxen.pocket.ui.theme.PocketGreen
 import `in`.marxen.pocket.ui.theme.PocketText
@@ -61,18 +55,6 @@ import `in`.marxen.pocket.ui.theme.PocketTextSecondary
 import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Locale
-
-private val categoryIcons = mapOf(
-    "food" to R.drawable.ic_food,
-    "groceries" to R.drawable.ic_groceries,
-    "transport" to R.drawable.ic_transport,
-    "shopping" to R.drawable.ic_shopping,
-    "bills" to R.drawable.ic_bills,
-    "entertainment" to R.drawable.ic_entertainment,
-    "health" to R.drawable.ic_health,
-    "education" to R.drawable.ic_education,
-    "other" to R.drawable.ic_other,
-)
 
 @Composable
 fun CalendarScreen(
@@ -301,81 +283,6 @@ private fun DayCell(day: DaySummary, onDateSelected: (LocalDate) -> Unit) {
                         .background(dotColor),
                 )
             }
-        }
-    }
-}
-
-@Composable
-private fun TransactionRow(txn: TransactionUi, onClick: () -> Unit) {
-    val catColor = txn.categoryColor?.let { Color(it.toULong()) } ?: PocketGreen
-    val iconRes = categoryIcons[txn.categoryIcon?.lowercase()] ?: categoryIcons[txn.categoryName.lowercase()]
-
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
-        onClick = onClick,
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-        Box(
-            modifier = Modifier
-                .size(40.dp)
-                .clip(CircleShape)
-                .background(catColor.copy(alpha = 0.15f)),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (iconRes != null) {
-                Icon(
-                    painter = painterResource(iconRes),
-                    contentDescription = txn.categoryName,
-                    tint = catColor,
-                    modifier = Modifier.size(22.dp),
-                )
-            } else {
-                Text(
-                    text = txn.categoryName.first().toString(),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = catColor,
-                )
-            }
-        }
-        Spacer(modifier = Modifier.width(12.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = txn.categoryName,
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium,
-                color = PocketText,
-            )
-            if (txn.entity.merchant != null) {
-                Text(
-                    text = txn.entity.merchant,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = PocketTextSecondary,
-                )
-            }
-        }
-        Column(horizontalAlignment = Alignment.End) {
-            Text(
-                text = txn.formattedAmount,
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = PocketText,
-            )
-            val subLine = txn.subcategoryName ?: txn.entity.note?.takeIf { it.isNotBlank() }
-            if (subLine != null) {
-                Text(
-                    text = subLine,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = PocketTextSecondary,
-                )
-            }
-        }
         }
     }
 }
