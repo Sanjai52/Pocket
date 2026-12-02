@@ -51,6 +51,10 @@ data class PaymentSetupUiState(
     val showConfirm: Boolean = false,
     val navigateHome: Boolean = false,
     val message: String? = null,
+    val showAddCategoryDialog: Boolean = false,
+    val customCategoryName: String = "",
+    val showAddSubcategoryDialog: Boolean = false,
+    val customSubcategoryName: String = "",
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -96,10 +100,8 @@ class PaymentSetupViewModel(
         viewModelScope.launch {
             try {
                 val availableCategories = repository.getActiveCategories().first()
-                val lastSelectedId = prefs.lastSelectedCategory.first()
                 val selectedCategoryId = PaymentCategorySelection.defaultCategoryId(
                     availableCategories,
-                    lastSelectedId,
                 )
 
                 if (selectedCategoryId == null) {
@@ -140,6 +142,65 @@ class PaymentSetupViewModel(
     fun onSubcategorySelected(subcategoryId: Long) {
         if (_uiState.value.selectedCategoryId == null) return
         _uiState.update { it.copy(selectedSubcategoryId = subcategoryId) }
+    }
+
+    fun showAddCategoryDialog() {
+        _uiState.update { it.copy(showAddCategoryDialog = true, customCategoryName = "") }
+    }
+
+    fun dismissAddCategoryDialog() {
+        _uiState.update { it.copy(showAddCategoryDialog = false, customCategoryName = "") }
+    }
+
+    fun updateCustomCategoryName(name: String) {
+        _uiState.update { it.copy(customCategoryName = name) }
+    }
+
+    fun addCustomCategory() {
+        val name = _uiState.value.customCategoryName.trim()
+        if (name.isBlank()) return
+        viewModelScope.launch {
+            val id = repository.insertCategory(CategoryEntity(name = name))
+            _uiState.update {
+                it.copy(
+                    selectedCategoryId = id,
+                    selectedSubcategoryId = null,
+                    showAddCategoryDialog = false,
+                    customCategoryName = "",
+                )
+            }
+        }
+    }
+
+    fun showAddSubcategoryDialog() {
+        if (_uiState.value.selectedCategoryId == null) return
+        _uiState.update { it.copy(showAddSubcategoryDialog = true, customSubcategoryName = "") }
+    }
+
+    fun dismissAddSubcategoryDialog() {
+        _uiState.update { it.copy(showAddSubcategoryDialog = false, customSubcategoryName = "") }
+    }
+
+    fun updateCustomSubcategoryName(name: String) {
+        _uiState.update { it.copy(customSubcategoryName = name) }
+    }
+
+    fun addCustomSubcategory() {
+        val name = _uiState.value.customSubcategoryName.trim()
+        val categoryId = _uiState.value.selectedCategoryId ?: return
+        if (name.isBlank()) return
+        viewModelScope.launch {
+            val id = repository.insertSubcategory(
+                SubcategoryEntity(name = name, categoryId = categoryId),
+            )
+            _uiState.update {
+                it.copy(
+                    selectedSubcategoryId = id,
+                    showAddSubcategoryDialog = false,
+                    customSubcategoryName = "",
+                )
+            }
+        }
     }
 
     fun onPayClicked() {
