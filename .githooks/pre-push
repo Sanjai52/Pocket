@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+
+echo "pre-push: running unit tests and debug build"
+if [ -x ./gradlew ]; then
+    ./gradlew :app:testDebugUnitTest :app:assembleDebug --console=plain
+else
+    sh ./gradlew :app:testDebugUnitTest :app:assembleDebug --console=plain
+fi

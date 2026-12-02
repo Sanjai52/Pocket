@@ -17,8 +17,11 @@ PLAN.md
 PRD.md
 ref/
 
+# Generated Brag video output (incomplete)
+brag-output*/
+
 # APK output
-releases/
+/releases/
 
 # OS
 .DS_Store

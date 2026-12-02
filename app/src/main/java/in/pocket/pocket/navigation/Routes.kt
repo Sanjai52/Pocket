@@ -6,6 +6,8 @@ object Routes {
     const val SPLASH = "splash"
     const val WELCOME = "welcome"
     const val HOME = "home"
+    const val QR_SCANNER = "qr/scanner"
+    const val PAYMENT_SETUP = "qr/setup"
     const val CALENDAR = "calendar"
     const val ADD = "expense/add"
     const val EDIT = "expense/edit/{transactionId}"

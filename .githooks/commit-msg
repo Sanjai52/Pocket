@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+message_file="${1:?commit-msg hook requires the commit message file}"
+subject="$(head -n 1 "$message_file")"
+
+case "$subject" in
+    'Merge '*|'Revert '*|'fixup! '*|'squash! '*)
+        exit 0
+        ;;
+esac
+
+pattern='^(feat|fix|refactor|perf|test|docs|build|ci|chore)(\([a-z0-9._/-]+\))?!?: .+'
+if ! [[ "$subject" =~ $pattern ]]; then
+    cat >&2 <<'EOF'
+commit-msg: use a Conventional Commit subject, for example:
+  feat(qr): add custom category from scanner
+  fix(expense): clear subcategory after category change
+Allowed types: feat, fix, refactor, perf, test, docs, build, ci, chore
+EOF
+    exit 1
+fi
+
+if [ "${#subject}" -gt 72 ]; then
+    echo "commit-msg: subject must be 72 characters or fewer (got ${#subject})" >&2
+    exit 1
+fi

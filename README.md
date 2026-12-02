@@ -14,6 +14,9 @@ category breakdowns, savings, and investment ledgers — all offline, all on-dev
 - Expense and income tracking with amount, category, subcategory, date, and note
 - 11 built-in categories, each with subcategories (plus custom subcategories)
 - Custom categories with icon and color
+- UPI QR payments: scan with the camera or pick a QR image, set the amount and category, then hand a generated QR image to an installed UPI app
+- Custom categories and subcategories from both Add Expense and QR setup, with offline emoji suggestions
+- Shared category/subcategory rows across Home, Calendar, and Insights
 - Calendar month grid with per-day totals and transaction dots
 - Insights: spending donut, category breakdown with subcategory drill-down
 - Savings and investment tracking with ledgers
@@ -33,6 +36,7 @@ category breakdowns, savings, and investment ledgers — all offline, all on-dev
 | Database | Room 2.8.5 (KSP), schema v2 with `subcategories` table |
 | Preferences | DataStore Preferences (user name, first-launch flag; legacy theme value ignored) |
 | Async | Kotlin Coroutines + StateFlow (MVVM, repository pattern) |
+| QR | CameraX 1.4.1, bundled ML Kit barcode scanning 17.3.0, ZXing core 3.5.3 |
 | Min / Target SDK | 26 / 36 (compile SDK 36) |
 | Language | Kotlin 2.4.20, AGP 9.4.0 |
 
@@ -61,6 +65,7 @@ app/src/main/java/in/marxen/pocket/
 │   ├── backup/                # JSON backup manager
 │   ├── local/                 # Room DB, DAOs, entities, seed data
 │   ├── prefs/                 # DataStore preferences
+│   ├── qr/                    # UPI parsing, QR encoding, UPI app discovery
 │   └── repository/            # TransactionRepository
 ├── navigation/                # Routes, PocketNavHost, custom bottom bar
 └── ui/
@@ -69,6 +74,8 @@ app/src/main/java/in/marxen/pocket/
     ├── calendar/              # month grid, day summary
     ├── expense/               # add/edit with subcategories
     ├── insights/              # spending/income/investments, category drill-down
+    ├── common/                # shared category pickers, editor dialogs, rows
+    ├── qr/                    # camera/gallery scanner and payment setup
     ├── settings/              # backup/restore, export, reset
     └── theme/                 # colors, typography
 docs/
@@ -98,7 +105,9 @@ Release builds are signed with `app/pocket-release.jks` (configured in
 cp app/build/outputs/apk/release/app-release.apk releases/Pocket-vX.Y-release.apk
 ```
 
-Current release: `releases/Pocket-v1.5-release.apk` (v1.5, versionCode 6).
+Current release: `releases/Pocket-v1.6-release.apk` (v1.6, versionCode 7).
+The universal APK is about 34.8 MB because it bundles the ML Kit barcode
+scanner; see `docs/apk-size-and-abi-findings.md` for the ABI and size analysis.
 
 ## Performance Notes
 
@@ -112,6 +121,10 @@ sequence. See `docs/chronicles/` for full measurement logs.
 ## Docs Index
 
 - [Project wiki](https://github.com/Sanjai52/Pocket/wiki) — user guide, architecture, backup/export, and release notes
+- `docs/releases/v1.6.md` — current release notes and APK details
+- `docs/apk-size-and-abi-findings.md` — APK size, ABI evidence, and future options
+- `docs/ci-and-git-hooks.md` — GitHub Actions workflow and local hook setup
+- `docs/context/` — QR scanner, payment setup, and category test records
 - `docs/chronicles/` — performance debug history with frame measurements
 - `docs/superpowers/plans/` — implementation plans per feature/fix
 
