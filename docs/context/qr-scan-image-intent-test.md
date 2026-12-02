@@ -45,4 +45,9 @@ Expected current behaviour: Pocket sends an `image/png` through the system share
 - GPay's acceptance of an `ACTION_SEND` image and its gallery-QR limit are **unverified** until the physical-phone test above.
 - The confirmation is based on the share activity returning, not on a payment-success callback from the UPI app. Android does not expose a reliable payment result, so the user confirms the payment.
 - This build uses the Android share sheet; a custom "Pay securely" app picker (GPay/BHIM/other UPI apps) is a future change.
-- The release APK is named `v1.6` for this test but the app's internal `versionName` remains `1.5` (`versionCode` 6). Bump the version before the final 1.6 release.
+## Release status
+
+The final Pocket v1.6 release uses versionCode 7 / versionName 1.6. This test
+record remains historical and describes the earlier image-share flow; see
+`pay-ui-redesign-test.md` for the current direct UPI app picker and
+`docs/releases/v1.6.md` for the shipped APK.

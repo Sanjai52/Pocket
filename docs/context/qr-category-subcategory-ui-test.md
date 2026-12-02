@@ -105,4 +105,9 @@ the scan or gallery flow.
 
 - No physical phone was connected to adb. GPay/BHIM runtime verification on the
   Samsung SM-M215F remains pending.
-- No commit, push, tag, or release was made.
+## Release status
+
+Included in Pocket v1.6 (versionCode 7). The final release adds the splash
+resource lint fix on top of this test build; the category/subcategory behavior
+is unchanged. Physical-phone GPay/BHIM verification remains pending. See
+`docs/releases/v1.6.md` for the shipped APK details.

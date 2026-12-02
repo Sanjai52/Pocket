@@ -5,6 +5,10 @@ Branch: `qr-scan-image-intent` (base `main` at `1cedf86`)
 Build: debug + signed release; release APK smoke-tested on the emulator
 Device: Pixel_6 AVD (`sdk_gphone64_x86_64`), `emulator-5554`, Android 16 / API 36
 
+> **Final release:** this flow is included in Pocket v1.6 (versionCode 7). The
+> `v1.6.3` artifact below is historical; the final internal version is 1.6. See
+> `docs/releases/v1.6.md`.
+
 ## What changed
 
 The on-screen **Pay with** grid and the **setup-needed** section are gone.
@@ -141,4 +145,8 @@ Scan the same QR, tap **Pay securely**, confirm GPay/BHIM presence, select the
 app, verify the QR arrives in that app, return, and confirm the **Yes/No**
 recording path.
 
-No commit, push, tag, or release has been made.
+## Release status
+
+Included in Pocket v1.6 (versionCode 7). The final release APK passed the
+emulator smoke test and the 80-test suite. Physical GPay/BHIM verification
+remains pending. See `docs/releases/v1.6.md` for the shipped APK details.
