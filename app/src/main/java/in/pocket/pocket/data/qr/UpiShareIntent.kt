@@ -16,6 +16,9 @@ object UpiShareIntent {
             putExtra(Intent.EXTRA_STREAM, imageUri)
             clipData = ClipData.newUri(context.contentResolver, "UPI QR", imageUri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            // Keep the UPI app in its own task. Otherwise it can sit on top of
+            // Pocket's task and the user has to close it before Pocket resumes.
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             setPackage(packageName)
         }
 
