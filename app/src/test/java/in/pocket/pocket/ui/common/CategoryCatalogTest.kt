@@ -56,7 +56,29 @@ class CategoryCatalogTest {
         assertEquals("📚", CategoryCatalog.visualFor("Education").emoji)
         assertEquals("✈️", CategoryCatalog.visualFor("Travel").emoji)
         assertEquals("🧑", CategoryCatalog.visualFor("Personal").emoji)
-        assertEquals("🏷️", CategoryCatalog.visualFor("Pet Care").emoji)
+        assertEquals("🐾", CategoryCatalog.visualFor("Pet Care").emoji)
+    }
+
+    @Test
+    fun visualFor_suggestsLocalEmojiForCustomCategoryKeywords() {
+        assertEquals("🐾", CategoryCatalog.visualFor("Pet Care").emoji)
+        assertEquals("☕", CategoryCatalog.visualFor("Coffee").emoji)
+        assertEquals("🏋️", CategoryCatalog.visualFor("Gym").emoji)
+        assertEquals("🏋️", CategoryCatalog.visualFor("Fitness").emoji)
+        assertEquals("✈️", CategoryCatalog.visualFor("Trip").emoji)
+        assertEquals("✈️", CategoryCatalog.visualFor("Flight").emoji)
+        assertEquals("🎁", CategoryCatalog.visualFor("Gift").emoji)
+        assertEquals("🏠", CategoryCatalog.visualFor("Rent").emoji)
+        assertEquals("🏠", CategoryCatalog.visualFor("Home").emoji)
+        assertEquals("📚", CategoryCatalog.visualFor("Course").emoji)
+        assertEquals("💅", CategoryCatalog.visualFor("Salon").emoji)
+        assertEquals("💅", CategoryCatalog.visualFor("Beauty").emoji)
+    }
+
+    @Test
+    fun visualFor_keepsTagFallbackForUnknownCustomCategory() {
+        assertEquals("🏷️", CategoryCatalog.visualFor("Miscellaneous").emoji)
+        assertEquals("🏷️", CategoryCatalog.visualFor("Zoo").emoji)
     }
 
     private fun category(name: String): CategoryEntity = CategoryEntity(id = 100, name = name)
