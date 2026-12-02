@@ -6,9 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,14 +15,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.AlertDialog
@@ -57,10 +52,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import `in`.marxen.pocket.R
+import `in`.marxen.pocket.ui.common.CategoryGrid
+import `in`.marxen.pocket.ui.common.SubcategoryChips
 import `in`.marxen.pocket.ui.theme.PocketBeige
 import `in`.marxen.pocket.ui.theme.PocketGreen
 import `in`.marxen.pocket.ui.theme.PocketText
@@ -185,106 +181,14 @@ fun AddExpenseScreen(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        val categoryIcons = mapOf(
-            "food" to R.drawable.ic_food,
-            "groceries" to R.drawable.ic_groceries,
-            "transport" to R.drawable.ic_transport,
-            "shopping" to R.drawable.ic_shopping,
-            "bills" to R.drawable.ic_bills,
-            "entertainment" to R.drawable.ic_entertainment,
-            "health" to R.drawable.ic_health,
-            "education" to R.drawable.ic_education,
-            "other" to R.drawable.ic_other,
+        CategoryGrid(
+            categories = categories,
+            selectedCategoryId = state.selectedCategoryId,
+            onCategorySelected = viewModel::selectCategory,
+            onAddCustomCategory = viewModel::showAddCategoryDialog,
         )
 
-        val categoryColors = mapOf(
-            "food" to Color(0xFFFF9800),
-            "groceries" to Color(0xFF4CAF50),
-            "transport" to Color(0xFF2196F3),
-            "shopping" to Color(0xFF9C27B0),
-            "bills" to Color(0xFFF44336),
-            "entertainment" to Color(0xFFE91E63),
-            "health" to Color(0xFFF44336),
-            "education" to Color(0xFF3F51B5),
-            "other" to Color(0xFF607D8B),
-        )
-
-        val displayCategories = categories.filter { it.name.lowercase() in listOf("food", "entertainment", "groceries", "health", "bills", "other") }
-            .sortedBy { cat ->
-                val order = listOf("food", "entertainment", "groceries", "health", "bills", "other")
-                order.indexOf(cat.name.lowercase())
-            }
-
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            displayCategories.chunked(3).forEach { row ->
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    row.forEach { cat ->
-                        val selected = state.selectedCategoryId == cat.id
-                        val catKey = cat.name.lowercase()
-                        val iconRes = categoryIcons[catKey] ?: R.drawable.ic_other
-                        val iconColor = categoryColors[catKey] ?: Color(0xFF607D8B)
-                        val isOther = catKey == "other"
-
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
-                                .clickable { viewModel.selectCategory(cat.id) }
-                                .then(
-                                    if (selected) Modifier.border(2.dp, PocketGreen, RoundedCornerShape(12.dp))
-                                    else Modifier
-                                )
-                                .padding(8.dp)
-                                .weight(1f),
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(56.dp)
-                                    .clip(RoundedCornerShape(16.dp))
-                                    .background(iconColor.copy(alpha = 0.15f)),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Icon(
-                                    painter = painterResource(iconRes),
-                                    contentDescription = cat.name,
-                                    tint = iconColor,
-                                    modifier = Modifier.size(28.dp),
-                                )
-                            }
-                            Spacer(modifier = Modifier.height(6.dp))
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.Center,
-                            ) {
-                                Text(
-                                    text = cat.name,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = PocketText,
-                                    textAlign = TextAlign.Center,
-                                    maxLines = 1,
-                                )
-                                if (isOther) {
-                                    Spacer(modifier = Modifier.width(2.dp))
-                                    Icon(
-                                        Icons.Filled.Add,
-                                        contentDescription = "Add custom category",
-                                        tint = PocketGreen,
-                                        modifier = Modifier
-                                            .size(16.dp)
-                                            .clickable { viewModel.showAddCategoryDialog() },
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        if (subcategories.isNotEmpty()) {
+        if (state.selectedCategoryId != null) {
             Spacer(modifier = Modifier.height(12.dp))
 
             Text(
@@ -296,44 +200,12 @@ fun AddExpenseScreen(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            LazyRow(
-                contentPadding = PaddingValues(horizontal = 0.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                items(subcategories) { sub ->
-                    val selected = state.selectedSubcategoryId == sub.id
-                    FilterChip(
-                        selected = selected,
-                        onClick = { viewModel.selectSubcategory(sub.id) },
-                        label = { Text(sub.name) },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = PocketGreen,
-                            selectedLabelColor = Color.White,
-                        ),
-                    )
-                }
-                item {
-                    FilterChip(
-                        selected = false,
-                        onClick = { viewModel.showAddSubcategoryDialog() },
-                        label = {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(
-                                    Icons.Filled.Add,
-                                    contentDescription = "Add custom subcategory",
-                                    tint = PocketGreen,
-                                    modifier = Modifier.size(16.dp),
-                                )
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text("Custom", color = PocketGreen)
-                            }
-                        },
-                        colors = FilterChipDefaults.filterChipColors(
-                            containerColor = PocketGreen.copy(alpha = 0.1f),
-                        ),
-                    )
-                }
-            }
+            SubcategoryChips(
+                subcategories = subcategories,
+                selectedSubcategoryId = state.selectedSubcategoryId,
+                onSubcategorySelected = viewModel::selectSubcategory,
+                onAddCustomSubcategory = viewModel::showAddSubcategoryDialog,
+            )
         }
 
         Spacer(modifier = Modifier.height(16.dp))
