@@ -84,6 +84,8 @@ import `in`.marxen.pocket.data.qr.UpiApp
 import `in`.marxen.pocket.data.qr.UpiApps
 import `in`.marxen.pocket.ui.common.CategoryGrid
 import `in`.marxen.pocket.ui.common.SubcategoryChips
+import `in`.marxen.pocket.ui.common.AddCategoryDialog
+import `in`.marxen.pocket.ui.common.AddSubcategoryDialog
 import `in`.marxen.pocket.ui.theme.PocketBeige
 import `in`.marxen.pocket.ui.theme.PocketGreen
 import `in`.marxen.pocket.ui.theme.PocketText
@@ -214,6 +216,8 @@ fun PaymentSetupScreen(
                     viewModel.onCategorySelected(it)
                 },
                 onSubcategorySelected = viewModel::onSubcategorySelected,
+                onAddCustomCategory = viewModel::showAddCategoryDialog,
+                onAddCustomSubcategory = viewModel::showAddSubcategoryDialog,
             )
         }
 
@@ -250,6 +254,24 @@ fun PaymentSetupScreen(
 
     if (uiState.showConfirm) {
         ConfirmationDialog(uiState, payment, viewModel)
+    }
+
+    if (uiState.showAddCategoryDialog) {
+        AddCategoryDialog(
+            name = uiState.customCategoryName,
+            onNameChange = viewModel::updateCustomCategoryName,
+            onDismiss = viewModel::dismissAddCategoryDialog,
+            onConfirm = viewModel::addCustomCategory,
+        )
+    }
+
+    if (uiState.showAddSubcategoryDialog) {
+        AddSubcategoryDialog(
+            name = uiState.customSubcategoryName,
+            onNameChange = viewModel::updateCustomSubcategoryName,
+            onDismiss = viewModel::dismissAddSubcategoryDialog,
+            onConfirm = viewModel::addCustomSubcategory,
+        )
     }
 }
 
@@ -379,6 +401,8 @@ private fun CategoryCard(
     subcategories: List<SubcategoryEntity>,
     onCategorySelected: (Long) -> Unit,
     onSubcategorySelected: (Long) -> Unit,
+    onAddCustomCategory: () -> Unit,
+    onAddCustomSubcategory: () -> Unit,
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -404,9 +428,10 @@ private fun CategoryCard(
                 categories = categories,
                 selectedCategoryId = uiState.selectedCategoryId,
                 onCategorySelected = onCategorySelected,
+                onAddCustomCategory = onAddCustomCategory,
             )
 
-            if (subcategories.isNotEmpty()) {
+            if (uiState.selectedCategoryId != null) {
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
                     text = "Subcategory",
@@ -425,6 +450,7 @@ private fun CategoryCard(
                     subcategories = subcategories,
                     selectedSubcategoryId = uiState.selectedSubcategoryId,
                     onSubcategorySelected = onSubcategorySelected,
+                    onAddCustomSubcategory = onAddCustomSubcategory,
                 )
             }
         }
