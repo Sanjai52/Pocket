@@ -48,7 +48,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import `in`.marxen.pocket.ui.investment.InvestmentTab
+// Investment tab is temporarily hidden. Keep the import for restoring it later.
+// import `in`.marxen.pocket.ui.investment.InvestmentTab
 import `in`.marxen.pocket.ui.theme.CatBills
 import `in`.marxen.pocket.ui.theme.CatFood
 import `in`.marxen.pocket.ui.theme.CatOther
@@ -79,7 +80,9 @@ fun InsightsScreen(
     ),
 ) {
     val state by viewModel.uiState.collectAsState()
-    val tabs = listOf("Spending", "Income", "Investment")
+    // The Investment tab is temporarily hidden; restore it here when needed.
+    val tabs = listOf("Spending", "Income") // , "Investment"
+    val currentTab = selectedTab.coerceIn(0, tabs.lastIndex)
     var showMonthPicker by remember { mutableIntStateOf(0) }
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -135,15 +138,15 @@ fun InsightsScreen(
             }
 
             item {
-                TabRow(selectedTabIndex = selectedTab) {
+                TabRow(selectedTabIndex = currentTab) {
                     tabs.forEachIndexed { index, title ->
                         Tab(
-                            selected = selectedTab == index,
+                            selected = currentTab == index,
                             onClick = { onSelectTab(index) },
                             text = {
                                 Text(
                                     text = title,
-                                    color = if (selectedTab == index) PocketGreen else PocketTextSecondary,
+                                    color = if (currentTab == index) PocketGreen else PocketTextSecondary,
                                 )
                             },
                         )
@@ -152,18 +155,21 @@ fun InsightsScreen(
             }
 
             item {
-                when (selectedTab) {
+                when (currentTab) {
                     0 -> SpendingTab(
                         state = state,
                         onSeeAllCategories = onSeeAllCategories,
                     )
                     1 -> IncomeTab(state)
+                    // The Investment tab is temporarily hidden. Restore this branch when needed.
+                    /*
                     2 -> InvestmentTab(
                         state = state,
                         onBalanceClick = { kind -> onInvestmentLedgerClick(kind, state.month) },
                         onEntryClick = onInvestmentEntryClick,
                         onEntryDelete = viewModel::deleteInvestmentEntry,
                     )
+                    */
                 }
             }
 
