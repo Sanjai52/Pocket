@@ -16,8 +16,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -28,6 +30,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -38,6 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -53,6 +57,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import `in`.marxen.pocket.R
 import `in`.marxen.pocket.data.local.AppContainer
+import `in`.marxen.pocket.data.qr.QrScanSession
 import `in`.marxen.pocket.ui.calendar.CalendarScreen
 import `in`.marxen.pocket.ui.expense.AddExpenseScreen
 import `in`.marxen.pocket.ui.home.HomeScreen
@@ -62,6 +67,8 @@ import `in`.marxen.pocket.ui.insights.InsightsScreen
 import `in`.marxen.pocket.ui.insights.SubcategoryTransactionsScreen
 import `in`.marxen.pocket.ui.investment.AddInvestmentScreen
 import `in`.marxen.pocket.ui.investment.InvestmentLedgerScreen
+import `in`.marxen.pocket.ui.qr.PaymentSetupScreen
+import `in`.marxen.pocket.ui.qr.QRScannerScreen
 import `in`.marxen.pocket.ui.settings.SettingsScreen
 import `in`.marxen.pocket.ui.settings.SettingsViewModel
 import `in`.marxen.pocket.ui.splash.SplashScreen
@@ -89,57 +96,91 @@ private val noExit: AnimatedContentTransitionScope<NavBackStackEntry>.() -> Exit
 private fun PocketBottomBar(
     currentRoute: String?,
     onTabClick: (String) -> Unit,
+    onScanClick: () -> Unit,
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(Color.White),
-    ) {
-        HorizontalDivider(color = InactiveColor.copy(alpha = 0.3f))
-        Row(
+    Box(modifier = Modifier.fillMaxWidth()) {
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 8.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly,
+                .padding(top = 18.dp)
+                .background(Color.White),
         ) {
-            bottomNavItems.forEach { item ->
-                val selected = currentRoute == item.route
-                val interactionSource = remember { MutableInteractionSource() }
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(RoundedCornerShape(12.dp))
-                        .clickable(
-                            interactionSource = interactionSource,
-                            indication = null,
-                        ) { onTabClick(item.route) }
-                        .padding(vertical = 4.dp),
-                ) {
-                    Box(
+            HorizontalDivider(color = InactiveColor.copy(alpha = 0.3f))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 8.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+            ) {
+                bottomNavItems.forEachIndexed { index, item ->
+                    if (index == 2) {
+                        Spacer(modifier = Modifier.weight(1f))
+                    }
+                    val selected = currentRoute == item.route
+                    val interactionSource = remember { MutableInteractionSource() }
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(
-                                if (selected) ActiveColor.copy(alpha = 0.12f)
-                                else Color.Transparent,
-                            )
-                            .padding(horizontal = 20.dp, vertical = 4.dp),
-                        contentAlignment = Alignment.Center,
+                            .weight(1f)
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable(
+                                interactionSource = interactionSource,
+                                indication = null,
+                            ) { onTabClick(item.route) }
+                            .padding(vertical = 4.dp),
                     ) {
-                        Icon(
-                            painter = painterResource(item.icon),
-                            contentDescription = item.label,
-                            tint = if (selected) ActiveColor else InactiveColor,
-                            modifier = Modifier.size(24.dp),
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(
+                                    if (selected) ActiveColor.copy(alpha = 0.12f)
+                                    else Color.Transparent,
+                                )
+                                .padding(horizontal = 20.dp, vertical = 4.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                painter = painterResource(item.icon),
+                                contentDescription = item.label,
+                                tint = if (selected) ActiveColor else InactiveColor,
+                                modifier = Modifier.size(24.dp),
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = item.label,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (selected) ActiveColor else InactiveColor,
                         )
                     }
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = item.label,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (selected) ActiveColor else InactiveColor,
-                    )
                 }
+            }
+        }
+
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .offset(x = 10.dp)
+                .size(60.dp)
+                .shadow(6.dp, CircleShape)
+                .clip(CircleShape)
+                .background(Color.White)
+                .clickable(onClick = onScanClick),
+            contentAlignment = Alignment.Center,
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(CircleShape)
+                    .background(ActiveColor),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_qr_scan),
+                    contentDescription = "Scan QR",
+                    tint = Color.White,
+                    modifier = Modifier.size(24.dp),
+                )
             }
         }
     }
@@ -181,6 +222,7 @@ fun PocketNavHost(appContainer: AppContainer) {
                             restoreState = true
                         }
                     },
+                    onScanClick = { navController.navigate(Routes.QR_SCANNER) },
                 )
             }
         },
@@ -258,6 +300,36 @@ fun PocketNavHost(appContainer: AppContainer) {
                     onSeeAll = { navController.navigate(Routes.CALENDAR) },
                     onMonthClick = { /* Month picker handled inside HomeScreen */ },
                 )
+            }
+            composable(Routes.QR_SCANNER) {
+                QRScannerScreen(
+                    onBack = { navController.popBackStack() },
+                    onScanned = { rawUri ->
+                        QrScanSession.set(rawUri)
+                        navController.navigate(Routes.PAYMENT_SETUP) {
+                            popUpTo(Routes.QR_SCANNER) { inclusive = true }
+                        }
+                    },
+                )
+            }
+            composable(Routes.PAYMENT_SETUP) {
+                val rawUri = rememberSaveable { QrScanSession.consume().orEmpty() }
+                if (rawUri.isNotEmpty()) {
+                    PaymentSetupScreen(
+                        scannedPaymentUri = rawUri,
+                        onBack = { navController.popBackStack() },
+                        onFinished = {
+                            navController.navigate(Routes.HOME) {
+                                popUpTo(Routes.HOME) { inclusive = true }
+                            }
+                        },
+                        appContainer = appContainer,
+                    )
+                } else {
+                    LaunchedEffect(Unit) {
+                        navController.popBackStack()
+                    }
+                }
             }
             composable(
                 route = Routes.CALENDAR,
