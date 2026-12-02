@@ -168,7 +168,7 @@ fun QRScannerScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
-                    text = "Point camera at a GPay / UPI QR",
+                    text = "Point camera at a QR code or a UPI QR",
                     color = Color.White,
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.Medium,
