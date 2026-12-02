@@ -3,7 +3,6 @@ package `in`.marxen.pocket.ui.insights
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,7 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -27,7 +25,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -36,35 +33,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import `in`.marxen.pocket.R
+import `in`.marxen.pocket.ui.common.CategoryEmojiBadge
 import `in`.marxen.pocket.ui.theme.PocketBeige
 import `in`.marxen.pocket.ui.theme.PocketGreen
 import `in`.marxen.pocket.ui.theme.PocketText
 import `in`.marxen.pocket.ui.theme.PocketTextSecondary
 import java.time.YearMonth
-
-private val categoryColors = mapOf(
-    "food" to Color(0xFFFF9800),
-    "groceries" to Color(0xFF4CAF50),
-    "transport" to Color(0xFF2196F3),
-    "shopping" to Color(0xFF9C27B0),
-    "bills" to Color(0xFFF44336),
-    "entertainment" to Color(0xFFE91E63),
-    "health" to Color(0xFFF44336),
-    "education" to Color(0xFF3F51B5),
-    "other" to Color(0xFF607D8B),
-)
-
-private val categoryIcons = mapOf(
-    "food" to R.drawable.ic_food,
-    "groceries" to R.drawable.ic_groceries,
-    "transport" to R.drawable.ic_transport,
-    "shopping" to R.drawable.ic_shopping,
-    "bills" to R.drawable.ic_bills,
-    "entertainment" to R.drawable.ic_entertainment,
-    "health" to R.drawable.ic_health,
-    "education" to R.drawable.ic_education,
-    "other" to R.drawable.ic_other,
-)
 
 @Composable
 fun CategoryListScreen(
@@ -155,10 +129,6 @@ fun CategoryListScreen(
             }
 
             items(state.categoryItems, key = { it.categoryId }) { category ->
-                val catKey = category.name.lowercase()
-                val iconRes = categoryIcons[catKey] ?: R.drawable.ic_other
-                val iconColor = categoryColors[catKey] ?: Color(0xFF607D8B)
-
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
@@ -171,20 +141,7 @@ fun CategoryListScreen(
                             .padding(horizontal = 14.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                    Box(
-                        modifier = Modifier
-                            .size(40.dp)
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(iconColor.copy(alpha = 0.15f)),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            painter = painterResource(iconRes),
-                            contentDescription = category.name,
-                            tint = iconColor,
-                            modifier = Modifier.size(22.dp),
-                        )
-                    }
+                    CategoryEmojiBadge(name = category.name)
                     Spacer(modifier = Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
