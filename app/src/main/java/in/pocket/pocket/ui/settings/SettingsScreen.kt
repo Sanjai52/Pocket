@@ -88,7 +88,7 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
             modifier = Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Text(
@@ -131,9 +131,6 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
                 iconBackground = Color(0xFF0984E3),
                 title = "Backup & Restore",
                 value = null,
-                onClick = {
-                    showDeleteDialog = false
-                },
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(start = 56.dp)) {
                 TextButton(onClick = { backupLauncher.launch("Pocket_Backup_${java.time.LocalDate.now()}.json") }) {
