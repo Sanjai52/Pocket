@@ -3,6 +3,8 @@ package `in`.marxen.pocket.ui.qr
 import `in`.marxen.pocket.data.local.SubcategoryDefaults
 import `in`.marxen.pocket.data.local.entity.CategoryEntity
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class PaymentCategorySelectionTest {
@@ -13,33 +15,31 @@ class PaymentCategorySelectionTest {
     private val otherId = allDefaults.first { it.name == "Other" }.id
 
     @Test
-    fun defaultCategory_usesLastSelectedWhenItIsVisible() {
+    fun defaultCategory_isAlwaysFood() {
+        assertEquals(foodId, PaymentCategorySelection.defaultCategoryId(allDefaults))
+    }
+
+    @Test
+    fun defaultCategory_isFoodEvenWhenOtherAndCustomCategoriesExist() {
         val categories = allDefaults + category("Pet Care")
 
-        assertEquals(foodId, PaymentCategorySelection.defaultCategoryId(categories, foodId))
+        assertEquals(foodId, PaymentCategorySelection.defaultCategoryId(categories))
+        assertNotEquals(otherId, PaymentCategorySelection.defaultCategoryId(categories))
     }
 
     @Test
-    fun defaultCategory_usesLastSelectedCustomCategory() {
-        val custom = category("Pet Care")
-        val categories = allDefaults + custom
+    fun defaultCategory_fallsBackToFirstVisibleWhenFoodIsMissing() {
+        val entertainmentId = allDefaults.first { it.name == "Entertainment" }.id
+        val withoutFood = allDefaults.filterNot { it.name == "Food" }
 
-        assertEquals(custom.id, PaymentCategorySelection.defaultCategoryId(categories, custom.id))
+        assertEquals(entertainmentId, PaymentCategorySelection.defaultCategoryId(withoutFood))
     }
 
     @Test
-    fun defaultCategory_fallsBackToOtherWhenLastSelectionIsHidden() {
-        val transportId = allDefaults.first { it.name == "Transport" }.id
+    fun defaultCategory_isNullWhenNothingIsVisible() {
+        val hiddenOnly = listOf(category("Transport"), category("Shopping"))
 
-        assertEquals(otherId, PaymentCategorySelection.defaultCategoryId(allDefaults, transportId))
-    }
-
-    @Test
-    fun defaultCategory_fallsBackToFirstVisibleWhenOtherIsMissing() {
-        val food = category("Food")
-        val categories = listOf(food, category("Pet Care"))
-
-        assertEquals(food.id, PaymentCategorySelection.defaultCategoryId(categories, 999L))
+        assertNull(PaymentCategorySelection.defaultCategoryId(hiddenOnly))
     }
 
     private fun category(name: String): CategoryEntity = CategoryEntity(id = 100, name = name)
