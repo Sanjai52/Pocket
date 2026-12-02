@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+
+staged="$(git diff --cached --name-only --diff-filter=ACMR)"
+if [ -z "$staged" ]; then
+    exit 0
+fi
+
+# Reject whitespace errors before they enter history.
+git diff --cached --check
+
+# Never commit local environment files or signing material.
+forbidden='(^|/)(\.env|local\.properties|.*\.jks|.*\.keystore)$'
+if printf '%s\n' "$staged" | grep -Eiq "$forbidden"; then
+    echo "pre-commit: refusing to commit environment or signing files:" >&2
+    printf '%s\n' "$staged" | grep -Ei "$forbidden" >&2
+    exit 1
+fi
+
+# Run JVM tests only when app/build inputs are staged. Docs-only commits stay fast.
+if printf '%s\n' "$staged" | grep -Eq '^(app/src/|app/build\.gradle\.kts|build\.gradle\.kts|settings\.gradle\.kts|gradle/|gradle\.properties)'; then
+    echo "pre-commit: running :app:testDebugUnitTest"
+    if [ -x ./gradlew ]; then
+        ./gradlew :app:testDebugUnitTest --console=plain
+    else
+        sh ./gradlew :app:testDebugUnitTest --console=plain
+    fi
+fi
