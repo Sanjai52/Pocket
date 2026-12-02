@@ -22,7 +22,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DatePicker
@@ -55,6 +54,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import `in`.marxen.pocket.R
+import `in`.marxen.pocket.ui.common.AddCategoryDialog
+import `in`.marxen.pocket.ui.common.AddSubcategoryDialog
 import `in`.marxen.pocket.ui.common.CategoryGrid
 import `in`.marxen.pocket.ui.common.SubcategoryChips
 import `in`.marxen.pocket.ui.theme.PocketBeige
@@ -325,54 +326,20 @@ fun AddExpenseScreen(
     }
 
     if (state.showAddCategoryDialog) {
-        AlertDialog(
-            onDismissRequest = { viewModel.dismissAddCategoryDialog() },
-            title = { Text("Add Custom Category") },
-            text = {
-                OutlinedTextField(
-                    value = state.customCategoryName,
-                    onValueChange = { viewModel.updateCustomCategoryName(it) },
-                    label = { Text("Category name") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            },
-            confirmButton = {
-                TextButton(onClick = { viewModel.addCustomCategory() }) {
-                    Text("Add")
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { viewModel.dismissAddCategoryDialog() }) {
-                    Text("Cancel")
-                }
-            },
+        AddCategoryDialog(
+            name = state.customCategoryName,
+            onNameChange = viewModel::updateCustomCategoryName,
+            onDismiss = viewModel::dismissAddCategoryDialog,
+            onConfirm = viewModel::addCustomCategory,
         )
     }
 
     if (state.showAddSubcategoryDialog) {
-        AlertDialog(
-            onDismissRequest = { viewModel.dismissAddSubcategoryDialog() },
-            title = { Text("Add Custom Subcategory") },
-            text = {
-                OutlinedTextField(
-                    value = state.customSubcategoryName,
-                    onValueChange = { viewModel.updateCustomSubcategoryName(it) },
-                    label = { Text("Subcategory name") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            },
-            confirmButton = {
-                TextButton(onClick = { viewModel.addCustomSubcategory() }) {
-                    Text("Add")
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { viewModel.dismissAddSubcategoryDialog() }) {
-                    Text("Cancel")
-                }
-            },
+        AddSubcategoryDialog(
+            name = state.customSubcategoryName,
+            onNameChange = viewModel::updateCustomSubcategoryName,
+            onDismiss = viewModel::dismissAddSubcategoryDialog,
+            onConfirm = viewModel::addCustomSubcategory,
         )
     }
 }
