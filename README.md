@@ -52,7 +52,8 @@ Single-activity (`MainActivity`) Compose app:
 - `data/repository/` — `TransactionRepository`, the single data access point.
 - `data/prefs/` — `PocketPrefs` (DataStore).
 - `navigation/` — `PocketNavHost` with bottom bar, FAB, and nested
-  Insights → Categories/Category-detail and Investment ledger flows.
+  Insights → Categories/Category-detail flows (the Investment tab is
+  temporarily hidden).
 
 ## Project Structure
 
