@@ -128,4 +128,9 @@ sequence. See `docs/chronicles/` for full measurement logs.
 
 ## License
 
-Personal use only.
+Pocket is source-available under the [PolyForm Noncommercial License
+1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/), not an OSI
+open-source license. Personal and other noncommercial use is permitted;
+commercial use is not. The full terms are in [LICENSE](LICENSE).
+
+Copyright © 2026 Sanjai52.
