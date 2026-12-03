@@ -1,13 +1,10 @@
 # Pocket
 
+<p align="center"><img src="docs/brand/hero.gif" width="720" alt="Logging a ₹250 Food expense in Pocket and watching the month total update"></p>
+
 A personal expense manager for Android. Track daily spending by category and
 subcategory, browse a calendar of transactions, and review insights with
 category breakdowns, savings, and investment ledgers — all offline, all on-device.
-
-
-<p align="center">
-  <img src="docs/screenshots/home.png" width="170" alt="Home">
-</p>
 
 ## Features
 
