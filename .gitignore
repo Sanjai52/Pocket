@@ -29,3 +29,7 @@ Thumbs.db
 
 # JVM crash dumps (Gradle daemon hs_err/replay logs)
 *.log
+
+# Python bytecode
+__pycache__/
+*.pyc
