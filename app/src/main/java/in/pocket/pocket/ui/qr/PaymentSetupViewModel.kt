@@ -83,6 +83,7 @@ class PaymentSetupViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     private var pendingUpiUri: String? = null
+    private var awaitingShareReturn = false
 
     init {
         when (val result = UpiQrParser.parse(scannedPaymentUri)) {
@@ -250,6 +251,10 @@ class PaymentSetupViewModel(
             )
         }
 
+        // Stay ready for the user to come back from the UPI app, whether that app
+        // finishes with a result or simply keeps running in its own task.
+        awaitingShareReturn = true
+
         val appContext = context.applicationContext
         viewModelScope.launch {
             try {
@@ -266,6 +271,7 @@ class PaymentSetupViewModel(
                     )
                 }
             } catch (_: Exception) {
+                awaitingShareReturn = false
                 _uiState.update {
                     it.copy(
                         isPreparingQr = false,
@@ -282,6 +288,7 @@ class PaymentSetupViewModel(
     }
 
     fun onShareLaunchFailed(message: String) {
+        awaitingShareReturn = false
         _uiState.update {
             it.copy(
                 isPreparingQr = false,
@@ -292,7 +299,19 @@ class PaymentSetupViewModel(
         }
     }
 
+    /**
+     * Called when Pocket comes back to the foreground. Some UPI apps keep their
+     * payment screen open and never return an activity result, so the activity
+     * result callback alone cannot be relied on for the confirmation prompt.
+     */
+    fun onScreenResumed(context: Context) {
+        if (!awaitingShareReturn) return
+        onShareReturned(context)
+    }
+
     fun onShareReturned(context: Context) {
+        if (!awaitingShareReturn) return
+        awaitingShareReturn = false
         UpiQrImage.clearCache(context.applicationContext)
         pendingUpiUri = null
         _uiState.update {
@@ -305,6 +324,7 @@ class PaymentSetupViewModel(
     }
 
     fun onDismissAppPicker(context: Context) {
+        awaitingShareReturn = false
         UpiQrImage.clearCache(context.applicationContext)
         pendingUpiUri = null
         _uiState.update {

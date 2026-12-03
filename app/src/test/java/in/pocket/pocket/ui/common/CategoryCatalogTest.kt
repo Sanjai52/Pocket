@@ -12,12 +12,12 @@ class CategoryCatalogTest {
     }
 
     @Test
-    fun visibleForPicker_keepsSixPrimaryAndAppendsCustom() {
+    fun visibleForPicker_keepsFivePrimaryThenCustomWithOtherLast() {
         val names = CategoryCatalog.visibleForPicker(allDefaults + category("Pet Care"))
             .map { it.name }
 
         assertEquals(
-            listOf("Food", "Entertainment", "Groceries", "Health", "Bills", "Other", "Pet Care"),
+            listOf("Food", "Entertainment", "Groceries", "Health", "Bills", "Pet Care", "Other"),
             names,
         )
     }
@@ -39,8 +39,9 @@ class CategoryCatalogTest {
             allDefaults + category("zoo") + category("Art"),
         ).map { it.name }
 
-        assertEquals("Art", names[names.lastIndex - 1])
-        assertEquals("zoo", names.last())
+        assertEquals("Art", names[names.lastIndex - 2])
+        assertEquals("zoo", names[names.lastIndex - 1])
+        assertEquals("Other", names.last())
     }
 
     @Test

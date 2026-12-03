@@ -30,6 +30,8 @@ object CategoryCatalog {
 
     private val primaryKeys: List<String> = primaryNames.map { it.key() }
 
+    private const val OTHER_KEY = "other"
+
     private val visuals = mapOf(
         "food" to CategoryVisual("🍜", Color(0xFFFF9800)),
         "entertainment" to CategoryVisual("🎬", Color(0xFFE91E63)),
@@ -73,20 +75,24 @@ object CategoryCatalog {
     )
 
     /**
-     * Returns the six primary categories in product order, followed by custom
-     * categories. The seeded categories that are intentionally absent from the
-     * picker (Transport, Shopping, Education, Travel, Personal) are omitted.
+     * Returns the five pickable primary categories in product order, followed by
+     * custom categories and finally the "Other" tile. Keeping "Other" last leaves
+     * it as the add-your-own entry point. The seeded categories that are
+     * intentionally absent from the picker (Transport, Shopping, Education,
+     * Travel, Personal) are omitted.
      */
     fun visibleForPicker(categories: List<CategoryEntity>): List<CategoryEntity> {
         val primary = categories
-            .filter { it.name.key() in primaryKeys }
+            .filter { it.name.key() in primaryKeys && it.name.key() != OTHER_KEY }
             .sortedBy { primaryKeys.indexOf(it.name.key()) }
 
         val custom = categories
             .filter { it.name.key() !in allDefaultNames }
             .sortedBy { it.name.key() }
 
-        return primary + custom
+        val other = categories.filter { it.name.key() == OTHER_KEY }
+
+        return primary + custom + other
     }
 
     fun visualFor(name: String): CategoryVisual =

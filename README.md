@@ -52,7 +52,8 @@ Single-activity (`MainActivity`) Compose app:
 - `data/repository/` — `TransactionRepository`, the single data access point.
 - `data/prefs/` — `PocketPrefs` (DataStore).
 - `navigation/` — `PocketNavHost` with bottom bar, FAB, and nested
-  Insights → Categories/Category-detail and Investment ledger flows.
+  Insights → Categories/Category-detail flows (the Investment tab is
+  temporarily hidden).
 
 ## Project Structure
 
@@ -105,7 +106,7 @@ Release builds are signed with `app/pocket-release.jks` (configured in
 cp app/build/outputs/apk/release/app-release.apk releases/Pocket-vX.Y-release.apk
 ```
 
-Current release: `releases/Pocket-v1.6-release.apk` (v1.6, versionCode 7).
+Current release: `releases/Pocket-v1.7-release.apk` (v1.7, versionCode 8).
 The universal APK is about 34.8 MB because it bundles the ML Kit barcode
 scanner; see `docs/apk-size-and-abi-findings.md` for the ABI and size analysis.
 
@@ -121,7 +122,7 @@ sequence. See `docs/chronicles/` for full measurement logs.
 ## Docs Index
 
 - [Project wiki](https://github.com/Sanjai52/Pocket/wiki) — user guide, architecture, backup/export, and release notes
-- `docs/releases/v1.6.md` — current release notes and APK details
+- `docs/releases/v1.7.md` — current release notes and APK details
 - `docs/apk-size-and-abi-findings.md` — APK size, ABI evidence, and future options
 - `docs/ci-and-git-hooks.md` — GitHub Actions workflow and local hook setup
 - `docs/context/` — QR scanner, payment setup, and category test records

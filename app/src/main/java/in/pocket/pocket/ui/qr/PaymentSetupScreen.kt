@@ -3,8 +3,6 @@ package `in`.marxen.pocket.ui.qr
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.widget.Toast
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -117,12 +115,6 @@ fun PaymentSetupScreen(
     val focusManager = LocalFocusManager.current
     val focusRequester = remember { FocusRequester() }
 
-    val paymentLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.StartActivityForResult(),
-    ) { _ ->
-        viewModel.onShareReturned(context)
-    }
-
     var refreshKey by remember { mutableIntStateOf(0) }
     var shareApps by remember { mutableStateOf<List<UpiApp>?>(null) }
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -138,6 +130,7 @@ fun PaymentSetupScreen(
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
+                viewModel.onScreenResumed(context)
                 refreshKey++
             }
         }
@@ -156,11 +149,10 @@ fun PaymentSetupScreen(
     LaunchedEffect(uiState.shareIntent) {
         val intent = uiState.shareIntent ?: return@LaunchedEffect
         try {
-            paymentLauncher.launch(intent)
+            context.startActivity(intent)
+            viewModel.onShareLaunched()
         } catch (_: Exception) {
             viewModel.onShareLaunchFailed("No UPI app can receive the QR image")
-        } finally {
-            viewModel.onShareLaunched()
         }
     }
 

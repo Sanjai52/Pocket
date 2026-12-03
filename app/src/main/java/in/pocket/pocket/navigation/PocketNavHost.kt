@@ -227,17 +227,15 @@ fun PocketNavHost(appContainer: AppContainer) {
             }
         },
         floatingActionButton = {
-            if (showBottomBar) {
-                val investmentFab = currentRoute == Routes.INSIGHTS && insightsTab == 2
+            if (showBottomBar && currentRoute != Routes.SETTINGS) {
+                // The Investment tab is temporarily hidden, so this FAB always adds an expense.
                 FloatingActionButton(
-                    onClick = {
-                        navController.navigate(if (investmentFab) Routes.ADD_INVESTMENT else Routes.ADD)
-                    },
+                    onClick = { navController.navigate(Routes.ADD) },
                     containerColor = MaterialTheme.colorScheme.primary,
                 ) {
                     Icon(
                         Icons.Filled.Add,
-                        contentDescription = if (investmentFab) "Add Investment" else "Add Expense",
+                        contentDescription = "Add Expense",
                         tint = Color.White,
                     )
                 }
