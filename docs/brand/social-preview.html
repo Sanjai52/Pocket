@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pocket social preview and README hero</title>
+<!--
+  Pocket's 1280 by 640 social card and README hero, one source.
+  Render with tools/render.py; the page follows the contract in tools/README.md.
+
+  Story, 8,000 ms: the Pocket lockup writes itself (320 to 1,520); the Home and
+  Insights screens settle in (1,950 to 2,660); the quick-add card rises over
+  the Home screen (2,550 to 3,050); ₹250 / Food is entered (3,180 to 3,820);
+  Save is pressed (4,200 to 4,380); the card clears and the "Saved on device"
+  note lands (4,620 to 5,300); the month total moves from ₹18,420.00 to
+  ₹18,670.00 and a new Food row unfolds (4,900 to 5,570); hold; the scene
+  fades back to the opening frame (7,300 to 7,900).
+
+  Palette: PocketGreen #1A5C38, PocketBeige #F5F0E6, PocketText #1A1A1A.
+  Every moving value is a function of t. No CSS transitions or timers.
+-->
+<style>
+@font-face{font-family:Manrope;font-weight:200 800;src:url("fonts/Manrope-VariableFont_wght.ttf") format("truetype")}
+:root{
+  --paper:#F5F0E6;--paper-2:#FBF8F1;--white:#FFFFFF;
+  --green:#1A5C38;--green-deep:#12452B;--green-soft:#2E7D32;--leaf:#8BC34A;
+  --gold:#E8B54A;--ink:#1A1A1A;--muted:#5F6B63;--line:rgba(26,92,56,.15);
+  --food:#FF9800;--groceries:#4CAF50;--transport:#2196F3;--shopping:#9C27B0;--bills:#F44336;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:640px;overflow:hidden;background:var(--paper)}
+body{color:var(--ink);font-family:Manrope,"Segoe UI",system-ui,sans-serif;font-weight:500;position:relative;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:30;opacity:.035;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E")}
+.scene{position:absolute;inset:0;overflow:hidden}
+.halo{position:absolute;left:690px;top:-170px;width:780px;height:780px;border-radius:50%;
+  background:radial-gradient(circle at center,rgba(46,125,50,.14) 0,rgba(46,125,50,.06) 42%,rgba(46,125,50,0) 68%)}
+.bg-leaf{position:absolute;left:1010px;top:330px;width:360px;height:360px;opacity:.055;transform:rotate(-22deg);pointer-events:none}
+.bg-leaf path{fill:none;stroke:var(--green);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bg-leaf2{position:absolute;left:56px;top:402px;width:200px;height:200px;opacity:.045;transform:rotate(18deg);pointer-events:none}
+.bg-leaf2 path{fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vrule{position:absolute;left:566px;top:96px;width:1px;height:410px;
+  background:linear-gradient(180deg,rgba(26,92,56,0) 0,rgba(26,92,56,.16) 14%,rgba(26,92,56,.16) 82%,rgba(26,92,56,0) 100%)}
+
+/* ---------- left: the Pocket lockup ---------- */
+.left{position:absolute;left:86px;top:80px;width:470px;height:470px}
+.tile{position:absolute;left:0;top:0;width:88px;height:88px;border-radius:25px;background:var(--white);
+  display:grid;place-items:center;box-shadow:0 0 0 1px rgba(26,92,56,.06),0 2px 0 rgba(255,255,255,.9) inset,
+  0 18px 38px -22px rgba(18,69,43,.48),0 6px 14px -8px rgba(18,69,43,.24)}
+.tile img{display:block;width:72px;height:72px;object-fit:contain}
+.word-wrap{position:absolute;left:0;top:96px;width:470px;height:110px}
+.word{font-size:96px;font-weight:800;line-height:.9;letter-spacing:-.066em;color:var(--green);
+  white-space:nowrap;transform-origin:0 50%;will-change:clip-path;padding-top:2px}
+.underline{position:absolute;left:1px;top:84px;width:318px;height:20px;overflow:visible}
+.tagline{position:absolute;left:0;top:236px;font-size:39px;font-weight:700;line-height:1.08;letter-spacing:-.035em;color:var(--ink)}
+.tagline .green{color:var(--green)}
+.subline{position:absolute;left:0;top:330px;font-size:17px;font-weight:500;line-height:1.55;letter-spacing:-.012em;color:var(--muted);width:430px}
+.subline .strong{color:var(--green);font-weight:700}
+.footer{position:absolute;left:0;top:420px;width:470px;padding-top:14px;border-top:1px solid var(--line);
+  display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:-.005em}
+.footer .f{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.footer svg{width:12px;height:12px;flex:none;color:var(--green)}
+.footer .dot{width:3px;height:3px;border-radius:50%;background:rgba(26,92,56,.35);flex:none}
+.footer .android{margin-left:auto;color:var(--green);font-weight:800;letter-spacing:.01em}
+
+/* ---------- right: the app ---------- */
+.right{position:absolute;left:590px;top:20px;width:690px;height:620px}
+.phone{position:absolute;transform-origin:50% 50%;will-change:transform,opacity}
+.phone .frame{position:absolute;inset:0;border-radius:43px;background:#14251D;padding:10px;
+  box-shadow:0 0 0 1px rgba(20,37,29,.30),0 34px 70px -26px rgba(18,55,37,.48),0 14px 30px -18px rgba(18,55,37,.30)}
+.phone .screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:var(--paper)}
+.phone .island{position:absolute;left:50%;top:7px;transform:translateX(-50%);width:72px;height:15px;border-radius:20px;background:#14251D;z-index:20}
+.phone.front{left:240px;top:0;width:330px;height:680px;z-index:3}
+.phone.back{left:420px;top:36px;width:280px;height:580px;z-index:2;opacity:0}
+.phone.back .frame{border-radius:37px;padding:8px;box-shadow:0 0 0 1px rgba(20,37,29,.22),0 30px 60px -28px rgba(18,55,37,.34)}
+.phone.back .screen{border-radius:30px}
+.phone.back .island{width:58px;height:12px;top:6px}
+.status{position:absolute;left:0;right:0;top:0;height:27px;display:flex;align-items:center;justify-content:space-between;padding:0 19px;font-size:9px;font-weight:800;color:var(--ink);z-index:10}
+.status .sicons{display:flex;align-items:center;gap:3px;color:var(--ink)}
+.status .sicons svg{display:block}
+.home-scroll{position:absolute;left:0;right:0;top:27px;bottom:54px;padding:10px 14px 0;overflow:hidden}
+.greet{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;letter-spacing:-.02em}
+
+.greet .avatar{margin-left:auto;width:25px;height:25px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:9px;font-weight:800}
+.name{font-size:21px;font-weight:800;line-height:1.05;letter-spacing:-.04em;margin-top:4px}
+.month{display:flex;align-items:center;gap:3px;font-size:8.5px;font-weight:700;color:var(--muted);margin-top:4px}
+.month .chev{font-size:8px;color:var(--ink)}
+.balance{position:relative;margin-top:7px;height:101px;border-radius:14px;background:var(--green);color:#fff;padding:11px 13px;overflow:hidden}
+.bal-amount{font-size:22px;font-weight:800;line-height:1.05;letter-spacing:-.045em}
+.bal-label{font-size:8px;opacity:.78;margin-top:1px}
+.income{margin-top:9px;font-size:9.5px;font-weight:800;line-height:1.05}
+.income span{display:block;font-size:7px;font-weight:500;opacity:.65;margin-top:2px}
+.balance .leaf{position:absolute;right:8px;top:29px;width:42px;height:42px;opacity:.92;transform:rotate(-8deg)}
+.delta{position:absolute;right:9px;bottom:9px;padding:3px 6px;border-radius:20px;background:rgba(255,255,255,.16);color:#fff;
+  font-size:7.5px;font-weight:800;letter-spacing:.01em;opacity:0}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-top:11px;font-size:8.8px;font-weight:800;letter-spacing:-.01em}
+.section-head .see{color:var(--green);font-weight:700}
+.rows{margin-top:3px}
+.txn{display:flex;align-items:center;gap:7px;height:44px;border-bottom:1px solid rgba(26,92,56,.075)}
+.txn .cat-ic{width:25px;height:25px;border-radius:8px;display:grid;place-items:center;flex:none}
+.txn .cat-ic svg{width:13px;height:13px;display:block}
+.txn .who{font-size:9.3px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.txn .sub{font-size:7.3px;color:var(--muted);margin-top:1px;line-height:1.15}
+.txn .amt{margin-left:auto;font-size:9.2px;font-weight:800;letter-spacing:-.01em}
+.new-row{height:0;opacity:0;overflow:hidden;border-radius:8px;background:rgba(26,92,56,.10)}
+.new-row .txn{border-bottom:0}
+.add-link{text-align:center;color:var(--green);font-size:8.8px;font-weight:800;margin-top:8px;letter-spacing:-.01em}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:54px;background:var(--paper-2);border-top:1px solid rgba(26,92,56,.08);
+  display:flex;align-items:flex-start;justify-content:space-around;padding-top:5px;z-index:8}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:6.5px;font-weight:700;color:#8B958D;min-width:45px}
+.tab .ic{height:22px;display:grid;place-items:center;border-radius:14px;padding:0 9px}
+.tab svg{width:15px;height:15px;display:block}
+.tab.active{color:var(--green)}
+.tab.active .ic{background:#E2EEE5}
+.fab{position:absolute;right:13px;bottom:63px;width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;
+  display:grid;place-items:center;font-size:22px;font-weight:400;z-index:9;box-shadow:0 7px 14px -6px rgba(18,69,43,.65)}
+.fab span{transform:translateY(-1px)}
+
+/* back phone: Insights */
+.insights{position:absolute;inset:0;padding:12px 12px 0;background:var(--paper)}
+.ins-head{font-size:17px;font-weight:800;letter-spacing:-.04em;margin-top:8px}
+.ins-month{font-size:8px;font-weight:700;color:var(--muted);margin-top:3px}
+.ins-tabs{display:flex;gap:12px;margin-top:9px;border-bottom:1px solid rgba(26,92,56,.10);font-size:8px;font-weight:800;color:#8B958D}
+.ins-tabs .on{color:var(--green);border-bottom:2px solid var(--green);padding-bottom:4px}
+.ins-tabs .off{padding-bottom:4px}
+.ins-total{margin-top:9px;border-radius:13px;background:var(--green);color:#fff;padding:10px 12px;position:relative;overflow:hidden}
+.ins-total .lab{font-size:7px;opacity:.75}
+.ins-total .amt{font-size:17px;font-weight:800;letter-spacing:-.04em;margin-top:2px}
+.ins-total .leaf{position:absolute;right:9px;top:13px;width:30px;height:30px;opacity:.9}
+.ins-by{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:8px;font-weight:800}
+.ins-by .see{color:var(--green);font-weight:700}
+.ins-chart{display:flex;align-items:center;gap:12px;margin-top:7px}
+.donut{position:relative;width:88px;height:88px;border-radius:50%;flex:none}
+.donut::after{content:"";position:absolute;inset:22px;border-radius:50%;background:var(--paper)}
+.donut .center{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:2;font-size:7px;font-weight:800;line-height:1.2}
+.donut .center small{display:block;font-size:5.5px;font-weight:600;color:var(--muted);margin-top:1px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;font-size:6.8px;font-weight:700;color:var(--muted);flex:1}
+.legend span{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.legend i{width:5px;height:5px;border-radius:50%;flex:none}
+.ins-note{margin-top:9px;border-radius:9px;background:#FBF2DD;padding:7px 8px;font-size:6.5px;line-height:1.35;color:#7A6339}
+.ins-note b{color:#5C4A28}
+
+/* ---------- quick-add card ---------- */
+.add-card{position:absolute;left:0;top:220px;width:380px;height:300px;background:var(--white);border-radius:24px;padding:18px 20px;
+  border:1px solid rgba(26,92,56,.08);z-index:6;opacity:0;will-change:transform,opacity;
+  box-shadow:0 0 0 1px rgba(26,92,56,.035),0 34px 70px -26px rgba(18,69,43,.38),0 10px 24px -14px rgba(18,69,43,.24)}
+.ac-head{display:flex;align-items:center;justify-content:space-between;height:22px;color:var(--ink)}
+.ac-head .back{width:18px;height:18px;display:grid;place-items:center;color:var(--ink)}
+.ac-head .back svg{width:15px;height:15px}
+.ac-head .title{font-size:16px;font-weight:800;letter-spacing:-.03em}
+.ac-head .spacer{width:18px;height:18px}
+.seg{display:flex;height:28px;border-radius:9px;background:#F1ECE1;padding:2px;margin-top:8px}
+.seg div{flex:1;display:grid;place-items:center;border-radius:7px;font-size:9px;font-weight:800;color:#748077}
+.seg .on{background:var(--green);color:#fff;box-shadow:0 2px 5px rgba(18,69,43,.22)}
+.ac-label{font-size:8px;font-weight:800;letter-spacing:.10em;text-transform:uppercase;color:#849088;margin-top:10px}
+.amount-row{display:flex;align-items:baseline;height:46px;margin-top:1px;font-size:38px;font-weight:800;letter-spacing:-.05em;line-height:1.1;color:var(--ink)}
+.amount-row .rupee{font-size:23px;font-weight:800;color:var(--green);margin-right:2px}
+.caret{width:2px;height:28px;background:var(--green);margin-left:2px;align-self:center;opacity:0}
+.cats{display:flex;gap:6px;margin-top:5px}
+.cat{flex:1;height:33px;border-radius:9px;border:1px solid #E6E0D5;background:#FCFAF6;display:flex;align-items:center;justify-content:center;gap:4px;
+  font-size:7.8px;font-weight:800;color:#4F5A52;white-space:nowrap}
+.cat svg{width:12px;height:12px;display:block;flex:none}
+.cat.sel{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 4px 10px -4px rgba(18,69,43,.55)}
+.date-row{display:flex;align-items:center;gap:5px;height:20px;margin-top:8px;padding-top:7px;border-top:1px solid #EEE8DD;font-size:8.5px;font-weight:700;color:var(--muted)}
+.date-row svg{width:11px;height:11px;color:var(--green)}
+.date-row .chev{margin-left:auto;color:#A8B0A9;font-size:9px}
+.save{width:100%;height:42px;border-radius:11px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;
+  margin-top:9px;font-size:12px;font-weight:800;letter-spacing:-.01em;box-shadow:0 7px 15px -6px rgba(18,69,43,.55);transform-origin:50% 50%}
+.save .tick{width:14px;height:14px;display:none}
+.save.is-saved{background:var(--green-deep)}
+.save.is-saved .tick{display:block}
+
+/* ---------- saved toast ---------- */
+.saved{position:absolute;left:0;top:120px;width:250px;height:64px;border-radius:15px;background:var(--white);
+  border:1px solid rgba(26,92,56,.10);display:flex;align-items:center;gap:10px;padding:0 14px;z-index:8;opacity:0;
+  box-shadow:0 20px 40px -22px rgba(18,69,43,.40),0 4px 12px -8px rgba(18,69,43,.18)}
+.saved .ok{width:30px;height:30px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:none}
+.saved .ok svg{width:16px;height:16px;color:#fff}
+.saved .copy b{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.015em;line-height:1.15}
+.saved .copy span{display:block;font-size:8.5px;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.2}
+.saved .lock{margin-left:auto;width:14px;height:14px;color:var(--green);opacity:.8;flex:none}
+
+/* safe-zone guide is injected by tools/og-guides.js when ?guides is present */
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="halo"></div>
+  <svg class="bg-leaf" viewBox="0 0 200 200" aria-hidden="true">
+    <path d="M100 188C20 140 18 50 100 12c82 38 80 128 0 176Z"/>
+    <path d="M100 178V28"/>
+    <path d="M100 132C70 122 50 101 42 75"/>
+    <path d="M100 101c30-10 50-31 58-57"/>
+    <path d="M100 75C83 69 69 58 61 43"/>
+  </svg>
+  <svg class="bg-leaf2" viewBox="0 0 200 200" aria-hidden="true">
+    <path d="M100 188C20 140 18 50 100 12c82 38 80 128 0 176Z"/>
+    <path d="M100 178V28"/>
+    <path d="M100 132C70 122 50 101 42 75"/>
+  </svg>
+  <div class="vrule"></div>
+
+  <div class="left">
+    <div class="tile" data-safe="icon"><img src="icon-256.png" alt="Pocket"></div>
+    <div class="word-wrap" data-safe="wordmark">
+      <div class="word" id="word">Pocket</div>
+      <svg class="underline" viewBox="0 0 344 20" aria-hidden="true">
+        <path id="under" d="M3 13C75 4 172 17 304 8" fill="none" stroke="#1A5C38" stroke-width="4" stroke-linecap="round"/>
+        <g id="spark" transform="translate(316 5) scale(0)">
+          <path d="M0 -11C1.4 -3 3 -1.4 11 0 3 1.4 1.4 3 0 11-1.4 3-3 1.4-11 0-3-1.4-1.4-3 0-11Z" fill="#E8B54A"/>
+        </g>
+      </svg>
+    </div>
+    <div class="tagline" id="tagline" data-safe="tagline">Small steps.<br><span class="green">A better tomorrow.</span></div>
+    <div class="subline" id="subline" data-safe="subline">Track spending in seconds.<br><span class="strong">Private, offline, and yours.</span></div>
+    <div class="footer" data-safe="footer">
+      <span class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Private by default</span>
+      <span class="dot"></span>
+      <span class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Works offline</span>
+      <span class="dot"></span>
+      <span class="f">No ads</span>
+      <span class="android">Android</span>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="phone back" id="backPhone" aria-hidden="true">
+      <div class="frame"><div class="screen">
+        <div class="island"></div>
+        <div class="insights">
+          <div class="ins-head">Insights</div>
+          <div class="ins-month">December 2026 ▾</div>
+          <div class="ins-tabs"><span class="on">Spending</span><span class="off">Income</span></div>
+          <div class="ins-total">
+            <div class="lab">Total Spending</div>
+            <div class="amt" id="backTotal">₹18,420.00</div>
+            <svg class="leaf" viewBox="0 0 24 24" aria-hidden="true"><path fill="#8BC34A" d="M17 8C8 10 5.9 16.2 3.8 21.3l1.9.7.9-2.3c.5.2 1 .3 1.3.3C19 20 22 3 22 3c-1 2-8 2.3-13 3.3S2 11.5 2 13.5s1.8 3.8 1.8 3.8C7 8 17 8 17 8Z"/></svg>
+          </div>
+          <div class="ins-by"><span>By Category</span><span class="see">See all</span></div>
+          <div class="ins-chart">
+            <div class="donut" style="background:conic-gradient(var(--food) 0 29%,var(--bills) 29% 52%,var(--shopping) 52% 70%,var(--transport) 70% 88%,#607D8B 88% 100%)">
+              <div class="center"><span id="backDonutTotal">₹18,420</span><small>Total</small></div>
+            </div>
+            <div class="legend">
+              <span><i style="background:var(--food)"></i>Food 29%</span>
+              <span><i style="background:var(--bills)"></i>Bills 23%</span>
+              <span><i style="background:var(--shopping)"></i>Shopping 18%</span>
+              <span><i style="background:var(--transport)"></i>Transport 12%</span>
+              <span><i style="background:#607D8B"></i>Other 18%</span>
+            </div>
+          </div>
+          <div class="ins-note"><b>Insight</b> You spent 34% more on food during weekends.</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="phone front" id="frontPhone">
+      <div class="frame"><div class="screen">
+        <div class="island"></div>
+        <div class="status"><span>9:41</span><span class="sicons">
+          <svg width="11" height="8" viewBox="0 0 11 8"><path d="M1 6.5h1.2V7H1zM3.2 5.2h1.2V7H3.2zM5.4 3.8h1.2V7H5.4zM7.6 2.2h1.2V7H7.6zM9.8 1h1.2v6H9.8z" fill="currentColor"/></svg>
+          <svg width="11" height="8" viewBox="0 0 11 8"><path d="M.6 2.2C3.4-.4 7.6-.4 10.4 2.2M2.2 4c1.8-1.6 4.8-1.6 6.6 0M3.9 5.7c.9-.8 2.3-.8 3.2 0M5.5 7.2h.1" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+          <span style="display:inline-block;width:16px;height:8px;border:1px solid currentColor;border-radius:2px;position:relative"><span style="position:absolute;left:1px;top:1px;bottom:1px;width:10px;background:currentColor;border-radius:1px"></span></span>
+        </span></div>
+        <div class="home-scroll">
+          <div class="greet">Good evening, <span class="avatar">S</span></div>
+          <div class="name">Sanjai</div>
+          <div class="month">December 2026 <span class="chev">▾</span></div>
+          <div class="balance">
+            <div class="bal-amount" id="homeSpent">₹18,420.00</div>
+            <div class="bal-label">spent this month</div>
+            <div class="income">₹45,000.00<span>Income</span></div>
+            <svg class="leaf" viewBox="0 0 24 24" aria-hidden="true"><path fill="#8BC34A" d="M17 8C8 10 5.9 16.2 3.8 21.3l1.9.7.9-2.3c.5.2 1 .3 1.3.3C19 20 22 3 22 3c-1 2-8 2.3-13 3.3S2 11.5 2 13.5s1.8 3.8 1.8 3.8C7 8 17 8 17 8Z"/></svg>
+            <div class="delta" id="delta">+₹250</div>
+          </div>
+          <div class="section-head"><span>Today · 3 December</span><span class="see">See all</span></div>
+          <div class="rows">
+            <div class="new-row" id="newRow">
+              <div class="txn">
+                <div class="cat-ic" style="background:#FFF0DA"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M4 3v4a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 2-2 6 0 8v10"/></svg></div>
+                <div><div class="who">Food</div><div class="sub">Lunch</div></div>
+                <div class="amt">₹250.00</div>
+              </div>
+            </div>
+            <div class="txn">
+              <div class="cat-ic" style="background:#FFF0DA"><svg viewBox="0 0 24 24" fill="none" stroke="#FF9800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M4 3v4a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 2-2 6 0 8v10"/></svg></div>
+              <div><div class="who">Food</div><div class="sub">Zomato</div></div>
+              <div class="amt">₹450.00</div>
+            </div>
+            <div class="txn">
+              <div class="cat-ic" style="background:#E4F2FD"><svg viewBox="0 0 24 24" fill="none" stroke="#2196F3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 9h16M7 17v3M17 17v3M7 13h.01M17 13h.01"/></svg></div>
+              <div><div class="who">Transport</div><div class="sub">Metro</div></div>
+              <div class="amt">₹120.00</div>
+            </div>
+            <div class="txn">
+              <div class="cat-ic" style="background:#F4E7FA"><svg viewBox="0 0 24 24" fill="none" stroke="#9C27B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
+              <div><div class="who">Shopping</div><div class="sub">Amazon</div></div>
+              <div class="amt">₹800.00</div>
+            </div>
+          </div>
+          <div class="add-link">+ Add Expense</div>
+        </div>
+        <div class="tabbar">
+          <div class="tab active"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10Z"/><path d="M9 22V12h6v10"/></svg></span>Home</div>
+          <div class="tab"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span>Calendar</div>
+          <div class="tab"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Insights</div>
+          <div class="tab"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></svg></span>Settings</div>
+        </div>
+        <div class="fab"><span>+</span></div>
+      </div></div>
+    </div>
+
+    <div class="add-card" id="addCard" data-safe="add expense card">
+      <div class="ac-head">
+        <span class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
+        <span class="title">Add Expense</span>
+        <span class="spacer"></span>
+      </div>
+      <div class="seg"><div class="on">Expense</div><div>Income</div></div>
+      <div class="ac-label">Amount</div>
+      <div class="amount-row"><span class="rupee">₹</span><span id="amount">0</span><span class="caret" id="caret"></span></div>
+      <div class="ac-label" style="margin-top:3px">Category</div>
+      <div class="cats">
+        <div class="cat" id="catFood"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M4 3v4a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 2-2 6 0 8v10"/></svg>Food</div>
+        <div class="cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Groceries</div>
+        <div class="cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 9h16M7 17v3M17 17v3M7 13h.01M17 13h.01"/></svg>Transport</div>
+        <div class="cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg>More</div>
+      </div>
+      <div class="date-row" id="dateRow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Today · 3 December<span class="chev">▾</span></div>
+      <div class="save" id="save"><span id="saveText">Save expense</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    </div>
+
+    <div class="saved" id="savedBadge" data-safe="saved on device">
+      <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div class="copy"><b>Saved on device</b><span>₹250 · Food · Today</span></div>
+      <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+    </div>
+  </div>
+</div>
+
+<script src="tools/og-guides.js"></script>
+<script>
+const T = 8000; window.DURATION = T;
+const $ = id => document.getElementById(id);
+const clamp = x => Math.max(0, Math.min(1, x));
+const span = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const inr = n => '₹' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+const under = $('under');
+const underLen = under.getTotalLength();
+under.style.strokeDasharray = `${underLen} ${underLen}`;
+
+/* Frame 0, and frame 8,000, are the quiet brand card: icon + footer + paper.
+   Everything else is a function of t and fades back out at the end. */
+function render(t) {
+  t = ((t % T) + T) % T;
+  const out = easeInOut(span(t, 7300, 7900));
+  const keep = 1 - out;
+
+  // the lockup writes itself
+  const wp = easeOut(span(t, 320, 1380));
+  $('word').style.clipPath = `inset(-12% ${(100 - 100 * wp).toFixed(3)}% -12% 0)`;
+  $('word').style.opacity = keep.toFixed(3);
+  const up = easeOut(span(t, 620, 1520));
+  under.style.strokeDashoffset = (underLen * (1 - up)).toFixed(2);
+  under.style.opacity = (up > 0 ? keep : 0).toFixed(3);
+  const sp = span(t, 1320, 1660);
+  const sps = easeOut(sp);
+  $('spark').setAttribute('transform', `translate(316 5) rotate(${(18 * (1 - sps)).toFixed(2)}) scale(${(sps * 1).toFixed(3)})`);
+  $('spark').style.opacity = keep.toFixed(3);
+
+  const tg = easeOut(span(t, 1430, 1830));
+  $('tagline').style.opacity = (tg * keep).toFixed(3);
+  $('tagline').style.transform = `translateY(${(10 * (1 - tg)).toFixed(2)}px)`;
+  const sg = easeOut(span(t, 1640, 2050));
+  $('subline').style.opacity = (sg * keep).toFixed(3);
+  $('subline').style.transform = `translateY(${(8 * (1 - sg)).toFixed(2)}px)`;
+
+  // the two app screens settle in
+  const bp = easeOut(span(t, 1950, 2450));
+  const backFloat = 2.2 * Math.sin((t - 1800) / 1120);
+  $('backPhone').style.opacity = (0.72 * bp * keep).toFixed(3);
+  $('backPhone').style.transform = `translate(${(18 * (1 - bp)).toFixed(2)}px,${(12 * (1 - bp) + backFloat).toFixed(2)}px) rotate(${(10 - 2 * bp).toFixed(2)}deg)`;
+  const fp = easeOut(span(t, 2080, 2660));
+  const frontFloat = 1.7 * Math.sin((t - 1500) / 980);
+  $('frontPhone').style.opacity = (fp * keep).toFixed(3);
+  $('frontPhone').style.transform = `translateY(${(30 * (1 - fp) + frontFloat).toFixed(2)}px) rotate(${(-8 + 4 * fp).toFixed(2)}deg)`;
+
+  // quick add rises, then clears
+  const ci = easeOut(span(t, 2550, 3050));
+  const co = easeInOut(span(t, 4620, 4980));
+  const cardOn = ci * (1 - co) * keep;
+  $('addCard').style.opacity = cardOn.toFixed(3);
+  const press = Math.sin(Math.PI * span(t, 4200, 4380));
+  $('addCard').style.transform = `scale(${(0.965 + 0.035 * ci - 0.015 * press).toFixed(4)})`;
+
+  // the amount types in, the category chooses itself, the date settles
+  const typed = t < 3180 ? '' : t < 3300 ? '2' : t < 3420 ? '25' : '250';
+  $('amount').textContent = typed || '0';
+  $('amount').style.color = typed ? 'var(--ink)' : '#C9C2B4';
+  $('caret').style.opacity = (t >= 3100 && t < 3600 && Math.floor(t / 420) % 2 === 0) ? '1' : '0';
+  const sel = t >= 3520;
+  $('catFood').classList.toggle('sel', sel);
+  const pop = t >= 3520 ? 1 + 0.045 * Math.sin(Math.PI * span(t, 3520, 3670)) : 1;
+  $('catFood').style.transform = `scale(${pop.toFixed(4)})`;
+  $('dateRow').style.opacity = easeOut(span(t, 3600, 3820)).toFixed(3);
+
+  const saved = t >= 4380;
+  $('save').classList.toggle('is-saved', saved);
+  $('saveText').textContent = saved ? 'Saved' : 'Save expense';
+
+  // the Home total moves; the new Food row unfolds
+  const count = easeOut(span(t, 4900, 5550));
+  const monthTotal = 18420 + 250 * count;
+  $('homeSpent').textContent = inr(monthTotal);
+  $('backTotal').textContent = inr(monthTotal);
+  $('backDonutTotal').textContent = '₹' + monthTotal.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const row = easeOut(span(t, 5050, 5570));
+  $('newRow').style.height = `${(44 * row).toFixed(2)}px`;
+  $('newRow').style.opacity = row.toFixed(3);
+  $('newRow').style.transform = `translateY(${(-6 * (1 - row)).toFixed(2)}px)`;
+  $('newRow').style.background = `rgba(26,92,56,${(0.10 * (1 - easeOut(span(t, 5600, 6900)))).toFixed(4)})`;
+
+  const d = easeOut(span(t, 5100, 5400));
+  $('delta').style.opacity = (d * (1 - easeInOut(span(t, 6600, 7000)))).toFixed(3);
+  $('delta').style.transform = `translateY(${(5 * (1 - d)).toFixed(2)}px)`;
+
+  // the quiet proof: this stayed on the phone
+  const bi = easeOut(span(t, 4980, 5300));
+  const bo = easeInOut(span(t, 7000, 7350));
+  $('savedBadge').style.opacity = (bi * (1 - bo)).toFixed(3);
+  $('savedBadge').style.transform = `translateY(${(8 * (1 - bi)).toFixed(2)}px) scale(${(0.975 + 0.025 * bi).toFixed(4)})`;
+}
+window.render = render;
+window.STILL_T = 6400;
+
+const q = new URLSearchParams(location.search);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const icon = document.querySelector('.tile img');
+const iconReady = icon && icon.complete ? Promise.resolve() : new Promise(res => {
+  if (icon) { icon.onload = res; icon.onerror = res; } else res();
+});
+Promise.all([document.fonts.ready, iconReady]).then(() => {
+  window.READY = true;
+  if (q.has('still') || reduce) render(window.STILL_T);
+  else if (q.has('t')) render(+q.get('t'));
+  else {
+    const t0 = performance.now();
+    const loop = now => { render(now - t0); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+});
+render(q.has('t') ? +q.get('t') : (q.has('still') || reduce) ? window.STILL_T : 0);
+</script>
+</body>
+</html>
