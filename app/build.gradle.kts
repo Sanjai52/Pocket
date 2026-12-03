@@ -30,6 +30,9 @@ android {
         release {
             isMinifyEnabled = false
             signingConfig = signingConfigs.getByName("release")
+            vcsInfo {
+                include = false
+            }
         }
     }
 
