@@ -93,6 +93,10 @@ Prerequisites: JDK 17, Android SDK with API 36, a device or emulator.
 ./gradlew installDebug
 ```
 
+For an official APK, choosing between universal and ABI-specific builds,
+checksum verification, upgrades, and troubleshooting, see
+[INSTALL.md](INSTALL.md).
+
 ## Release
 
 Release builds are signed with `app/pocket-release.jks` (configured in
@@ -100,8 +104,12 @@ Release builds are signed with `app/pocket-release.jks` (configured in
 
 ```bash
 ./gradlew assembleRelease
-cp app/build/outputs/apk/release/app-release.apk releases/Pocket-vX.Y-release.apk
+cp app/build/outputs/apk/release/app-release.apk releases/Pocket-vX.Y-universal.apk
 ```
+
+New releases use the `-universal` suffix (or an ABI suffix for a split build).
+`Pocket-v1.7-release.apk` keeps its original name. The naming rules and release
+checklist are in [`docs/releases/apk-naming.md`](docs/releases/apk-naming.md).
 
 Current release: `releases/Pocket-v1.7-release.apk` (v1.7, versionCode 8).
 The universal APK is about 34.8 MB because it bundles the ML Kit barcode
@@ -118,6 +126,8 @@ sequence. See `docs/chronicles/` for full measurement logs.
 
 ## Docs Index
 
+- [Docs index](docs/README.md) — the map for user guides, development notes, releases, and history
+- [Install guide](INSTALL.md) — which APK to download, checksum, upgrade, and troubleshooting
 - [Project wiki](https://github.com/Sanjai52/Pocket/wiki) — user guide, architecture, backup/export, and release notes
 - `docs/releases/v1.7.md` — current release notes and APK details
 - `docs/apk-size-and-abi-findings.md` — APK size, ABI evidence, and future options
