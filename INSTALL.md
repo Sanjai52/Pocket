@@ -79,6 +79,16 @@ Do not mix debug and release builds. They are signed with different keys, so
 Android rejects one over the other with a signature error. Uninstall the old
 build first only if you accept losing its data.
 
+## Update from inside Pocket
+
+Builds that include the updater can check **Settings → Updates**. Pocket checks
+a signed feed, downloads only on Wi-Fi or another unmetered network, and opens
+Android's installer for confirmation. It never installs silently.
+
+See [How to update Pocket in the app](docs/user/auto-update.md) for the steps,
+permissions, and troubleshooting. Manual APK upgrades remain the fallback,
+including for v1.7 and earlier.
+
 ## Build from source
 
 Prerequisites: JDK 17, Android SDK with API 36, and a device or emulator.
