@@ -78,7 +78,7 @@
 - `app/src/main/java/in/pocket/pocket/navigation/Routes.kt` — scanner/setup routes.
 - `app/src/main/java/in/pocket/pocket/navigation/PocketNavHost.kt` — wire screens and Home scan action.
 - `app/src/main/java/in/pocket/pocket/ui/home/HomeScreen.kt` — scan icon in the header row.
-- `docs/context/qr-scan-image-intent-test.md` — verification results and GPay manual checklist.
+- `docs/history/context/qr-scan-image-intent-test.md` — verification results and GPay manual checklist.
 
 ---
 
@@ -782,7 +782,7 @@ Expected: `BUILD SUCCESSFUL`. Do not commit.
 ### Task 6: End-to-End Emulator Verification and GPay Manual Checklist
 
 **Files:**
-- Create: `docs/context/qr-scan-image-intent-test.md`
+- Create: `docs/history/context/qr-scan-image-intent-test.md`
 
 - [ ] **Step 1: Build, uninstall, install, launch**
 
@@ -854,7 +854,7 @@ Expected: `Total frames rendered` stops increasing within a few frames after int
 
 - [ ] **Step 7: Document results and the GPay manual checklist**
 
-Create `docs/context/qr-scan-image-intent-test.md` with:
+Create `docs/history/context/qr-scan-image-intent-test.md` with:
 
 - Date, device/emulator, build, and branch.
 - What passed on the emulator (gallery scan, amount entry, QR preview, cache PNG, share sheet, Lens, record/no-record).
