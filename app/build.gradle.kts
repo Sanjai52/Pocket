@@ -70,6 +70,7 @@ dependencies {
     implementation(libs.androidx.camera.view)
     implementation(libs.mlkit.barcode.scanning)
     implementation(libs.zxing.core)
+    implementation(libs.tink.android)
 
     ksp(libs.androidx.room.compiler)
 
