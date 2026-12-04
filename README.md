@@ -21,6 +21,7 @@ category breakdowns, savings, and investment ledgers — all offline, all on-dev
 - Light-only theme
 - JSON backup/restore and CSV export via system file picker
 - Full data reset from Settings
+- Signed in-app update checks with Wi-Fi-only downloads and Android's install confirmation (next release)
 - First-launch welcome with name entry (auto title-cased)
 - Custom launcher icon, themed system splash screen
 
@@ -31,8 +32,9 @@ category breakdowns, savings, and investment ledgers — all offline, all on-dev
 | UI | Jetpack Compose + Material 3 |
 | Navigation | navigation-compose 2.8.9 (instant bottom-tab switches, fades on push screens) |
 | Database | Room 2.8.5 (KSP), schema v2 with `subcategories` table |
-| Preferences | DataStore Preferences (user name, first-launch flag; legacy theme value ignored) |
+| Preferences | DataStore Preferences (user name, first-launch flag, update state; legacy theme value ignored) |
 | Async | Kotlin Coroutines + StateFlow (MVVM, repository pattern) |
+| Updates | JobScheduler + foreground data-sync service + PackageInstaller + Tink Ed25519 |
 | QR | CameraX 1.4.1, bundled ML Kit barcode scanning 17.3.0, ZXing core 3.5.3 |
 | Min / Target SDK | 26 / 36 (compile SDK 36) |
 | Language | Kotlin 2.4.20, AGP 9.4.0 |
@@ -66,6 +68,7 @@ app/src/main/java/in/marxen/pocket/
 │   ├── qr/                    # UPI parsing, QR encoding, UPI app discovery
 │   └── repository/            # TransactionRepository
 ├── navigation/                # Routes, PocketNavHost, custom bottom bar
+├── update/                    # Signed feed, scheduler, download, installer
 └── ui/
     ├── splash/ welcome/       # launch + onboarding
     ├── home/                  # greeting, balance card, today list
@@ -115,6 +118,11 @@ Current release: `releases/Pocket-v1.7-release.apk` (v1.7, versionCode 8).
 The universal APK is about 34.8 MB because it bundles the ML Kit barcode
 scanner; see `docs/development/apk-size-and-abi-findings.md` for the ABI and size analysis.
 
+The signed update feed is published separately on the `update-feed` prerelease;
+it is not the repository's latest release. See
+[`docs/releases/update-feed.md`](docs/releases/update-feed.md) for the signing
+and publication process.
+
 ## Performance Notes
 
 Interaction budget used during development: a tab switch must render a handful
@@ -129,6 +137,10 @@ sequence. See `docs/history/chronicles/` for full measurement logs.
 - [Docs index](docs/README.md) — the map for user guides, development notes, releases, and history
 - [Install guide](INSTALL.md) — which APK to download, checksum, upgrade, and troubleshooting
 - [Project wiki](https://github.com/Sanjai52/Pocket/wiki) — user guide, architecture, backup/export, and release notes
+- [How to update Pocket in the app](docs/user/auto-update.md) — in-app check, Wi-Fi download, and install steps
+- [Auto-update reference](docs/development/auto-update.md) — signed feed, checks, and runtime behavior
+- [Auto-update design](docs/development/auto-update-design.md) — why check, download, and install are separate
+- [Publishing the update feed](docs/releases/update-feed.md) — release key, signing, publication, and verification
 - `docs/releases/v1.7.md` — current release notes and APK details
 - `docs/development/apk-size-and-abi-findings.md` — APK size, ABI evidence, and future options
 - `docs/development/ci-and-git-hooks.md` — GitHub Actions workflow and local hook setup
