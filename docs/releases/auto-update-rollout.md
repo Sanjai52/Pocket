@@ -1,6 +1,8 @@
 # Auto-Update Rollout Runbook
 
-Status: release runbook; documentation only, no app-code changes in this branch.
+Status: release runbook; documentation only on this child branch. The v1.8 /
+versionCode 9 release was approved on 2026-12-04; implementation and release
+happen on `feat/auto-update` after this child merges.
 Date: 2026-12-04.
 Branch: `research/auto-update-rollout`, a child of `feat/auto-update`.
 
@@ -30,17 +32,22 @@ demonstrate a real update.
 | 3 | End-to-end install is untested | No real key and no feed, so no download-to-install run is possible | After 1 and 2, install an older signed build, publish a newer signed build, and run the test matrix below | Device/emulator; [update-feed.md](update-feed.md) step 7 |
 | 4 | Release signing credentials are hardcoded | `app/build.gradle.kts` lines 22–25 contain the keystore path, alias, and password literals | Move them to protected Gradle properties or environment/CI secrets; keep the same certificate | `app/build.gradle.kts` lines 20–25; local Gradle properties or CI secrets |
 
-A version bump and a release are **not** part of this branch. The app is still
-`versionName = "1.7"` and `versionCode = 8`; bump both only with explicit owner
-permission. Do not tag, publish, or create a release without separate permission.
+The owner approved `versionName = "1.8"` and `versionCode = 9` on 2026-12-04.
+The bump and release happen on `feat/auto-update` only after all four blockers
+close and the parent branch merges to `main`. This child branch remains
+documentation-only.
 
 ## Current state snapshot
+
+Snapshot taken before implementation and before this child merged into the
+parent; use the PR evidence for the final state.
 
 | Check | Result |
 |---|---|
 | `main` / `origin/main` | `6af9635` |
 | `feat/auto-update` | 37 commits ahead of `main`, 0 behind |
-| App version | 1.7 / 8 |
+| App version | 1.7 / 8 (pre-bump) |
+| Approved target | 1.8 / 9 |
 | Tags | v1.0 through v1.7 |
 | GitHub releases | v1.0 through v1.7; latest is v1.7 |
 | `update-feed` release | Missing |
@@ -48,9 +55,9 @@ permission. Do not tag, publish, or create a release without separate permission
 | Update key | Empty placeholder |
 | Full E2E install | Blocked by the key and feed |
 
-The main-branch v1.8 references are documentation examples, not a release. See
-the [research note](../development/auto-update-research.md#main-branch-audit-the-v18-references)
-for the full audit.
+v1.8 is no longer only a documentation example: it is the approved next
+release. The pre-approval audit remains in the
+[research note](../development/auto-update-research.md#main-branch-audit-the-v18-references).
 
 ## Blocker 1: Provision the update public key
 
@@ -69,7 +76,10 @@ verifier therefore cannot find the envelope's key ID and fails with
 `Unknown update signing key`. The failure is intentional: an empty key must never
 mean “accept anything.”
 
-### What the owner must do
+### What must be done
+
+The owner approved key generation on 2026-12-04. The private key still stays
+outside the repository and must never be printed or committed.
 
 1. Generate an Ed25519 key pair outside the repository, in a protected directory:
 
@@ -142,7 +152,10 @@ The feed is separate from the APK release. APKs live on a versioned release;
 `stable.json` lives on the `update-feed` prerelease. The feed must point at the
 published APK bytes, not at local build output.
 
-### What the owner must do
+### What must be done
+
+The owner authorized feed publication on 2026-12-04. The private key stays
+outside the repository; only the signed envelope is uploaded.
 
 1. Build and sign the release APK(s) with the existing release certificate.
    Record the exact byte size, SHA-256, signing-certificate SHA-256, and public
@@ -363,7 +376,10 @@ gitignored, but that does not make the password safe. A release build should rea
 the keystore path and passwords from protected local configuration or CI secrets,
 and it should fail clearly when they are missing.
 
-### What the owner must do
+### What must be done
+
+The owner approved keeping the existing certificate and moving the credentials
+to protected configuration on 2026-12-04.
 
 1. Keep the existing release certificate for update continuity. Android only
    installs an APK over an existing app when the signing certificate matches.
@@ -430,8 +446,8 @@ and it should fail clearly when they are missing.
 
 Use this order; later steps depend on earlier ones.
 
-1. **Owner approval.** Approve the version bump and the release. Do not bump
-   `versionCode`/`versionName` before this.
+1. **Owner approval (done).** The owner approved v1.8 / versionCode 9 and
+   authorized the release after all four blockers close and `main` is complete.
 2. **Update key.** Generate the Ed25519 pair, store the private key offline, paste
    the raw public key into `UpdateKeys.kt`, and build/install a client with it.
 3. **Signing configuration.** Move the release keystore path, alias, and
@@ -444,8 +460,8 @@ Use this order; later steps depend on earlier ones.
    `update-feed` prerelease, upload the feed, and verify the published URL.
 7. **End-to-end test.** Install the older build, run the test matrix, confirm the
    update, data preservation, pause behavior, and failure cases.
-8. **Release decision.** Only after the evidence is attached and the owner
-   approves, publish/announce. No tag or release without separate permission.
+8. **Release decision.** After the evidence is attached and `main` is complete,
+   publish the authorized v1.8 release. Do not publish from a child branch.
 9. **Post-release.** Keep the feed current, pause immediately if a release is
    unsafe, and plan key rotation before it is needed.
 
@@ -453,15 +469,15 @@ Use this order; later steps depend on earlier ones.
 
 | Task | Owner | Agent, after permission |
 |---|---|---|
-| Generate or handle the update private key | Yes; keep it offline | No |
+| Generate or handle the update private key | Approve the key and back it up offline | Yes; generate outside the repo and never print or commit the private key |
 | Paste the public key into `UpdateKeys.kt` | Can provide the value | Yes |
-| Create the GitHub `update-feed` release | Yes | Only with explicit release permission |
-| Sign the feed | Yes, with the private key | No |
-| Move signing credentials to local/CI secrets | Yes, provide values | Yes, code/config change |
-| Bump version / tag / release | Yes | Only with explicit permission |
+| Create the GitHub `update-feed` release | Approve the release | Yes, after explicit release permission |
+| Sign the feed | Approve the publication | Yes, with the protected private key; never print it |
+| Move signing credentials to local/CI secrets | Approve the storage location | Yes, code/config change |
+| Bump version / tag / release | Approve the version and release | Yes, after explicit permission |
 | Run unit tests and debug build | No | Yes |
-| Run device E2E test | Can approve test build | Yes, with a test device and published feed |
-| Push, open a PR, merge, tag, release | Yes | No, unless explicitly asked |
+| Run device E2E test | Approve the test build | Yes, with a test device and published feed |
+| Push, open a PR, merge, tag, release | Authorize the actions | Yes, after explicit permission |
 
 ## Verification commands for the documentation branch
 
@@ -484,7 +500,8 @@ device install testing remains blocked until blockers 1 and 2 are closed.
 
 ## Do not do
 
-- Do not tag or publish v1.8 just because the docs use it as an example.
+- Do not publish v1.8 until all four blockers close and `feat/auto-update`
+  merges to `main`.
 - Do not weaken the signature, hash, size, ABI, or signer checks to make a test
   pass.
 - Do not commit the update private key, the release keystore, or any password.
