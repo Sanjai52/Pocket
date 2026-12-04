@@ -1,0 +1,32 @@
+Pocket
+Copyright 2026 Sanjai52
+
+Pocket is licensed under the Apache License, Version 2.0. See LICENSE.
+
+Third-party notices
+===================
+
+Voxa
+----
+
+Portions of docs/brand/tools are adapted from Voxa. The following notice is
+reproduced from the Voxa distribution:
+
+Voxa
+Copyright 2026 Simiyon Vinscent Samuel L
+
+This product is Voxa, created by Simiyon Vinscent Samuel L.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+If you redistribute Voxa or a work based on it, Apache-2.0 section 4(d)
+requires you to include this NOTICE, for example in your About or licences screen.
+
+Versions of Voxa released before this NOTICE (up to the 0.4.x desktop and
+0.3.x Android releases) contained HeliBoard and were distributed under GPL-3.0.
+
+Manrope font
+------------
+
+Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+Licensed under the SIL Open Font License, Version 1.1. The full text is in
+docs/brand/fonts/OFL.txt.
