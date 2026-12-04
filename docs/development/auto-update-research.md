@@ -32,7 +32,7 @@ The canonical pages remain:
 | Is 15 days technically possible? | Yes, `JobScheduler` accepts a 15-day period, but the run time is not exact and Doze/App Standby can defer it. It is not recommended for security fixes, pause messages, or normal releases. |
 | How do Instagram, WhatsApp, and Zomato update? | Publicly, Instagram and Zomato distribute through Google Play; WhatsApp offers Google Play and also serves a direct Android package. Play handles store updates; apps may optionally use Play Core in-app update prompts. No official custom signed-feed updater is documented for them. |
 | What did Pocket take from Voxa? | The design: a signed static feed, Ed25519 envelope, serial/version/ABI/signer policy, 12-hour Android job, unmetered download, staged APK, and user-confirmed `PackageInstaller` install. Pocket did not take Voxa's Rust core, K1/K2 rotation, 24-hour due gate, ETag/backoff, release placeholder guard, or CI feed signing. |
-| Why does `main` mention v1.8? | The docs restructure used v1.8 as the next-release example in a forward-looking APK naming convention. There is no v1.8 tag, GitHub release, APK, or feed. It is documentation debt, not evidence of a release. |
+| Why does `main` mention v1.8? | The docs restructure used v1.8 as a forward-looking example. On 2026-12-04 the owner approved v1.8 / versionCode 9 as the next release, so those examples are now the release target rather than documentation debt. |
 
 ## What is implemented
 
@@ -374,6 +374,10 @@ or hash checks.
 | `update-feed` release | Not present |
 | Feature branch position | `feat/auto-update` is 37 commits ahead of `main`, 0 behind; `main` has no update package |
 
+The table records the pre-approval state. On 2026-12-04 the owner approved
+`versionName = "1.8"` and `versionCode = 9` and authorized the release after the
+four blockers close and `feat/auto-update` merges to `main`.
+
 The feature branch includes `main`'s documentation. There is no merge conflict
 with the v1.8 docs; the feature branch adds the updater and its docs on top.
 
@@ -411,39 +415,34 @@ copies the `adb install` command can reasonably think v1.8 exists.
 
 ### Is it a release blocker?
 
-No. It is documentation debt, and it does not affect the app or the updater. It
-does not explain the missing update feed or the empty key. It should be corrected
-before the docs are treated as an accurate install guide.
+No. The wording does not affect the app or the updater, and it does not explain
+the missing update feed or the empty key. The owner has now approved v1.8 /
+versionCode 9, so the examples should be reconciled with the actual release
+instead of removed.
 
 ### Recommended correction
 
-Do this on a separate docs branch, not by tagging v1.8:
-
-1. In `INSTALL.md`, use the current `Pocket-v1.7-release.apk` in the
-   copy-paste commands, or use a clear placeholder such as
-   `Pocket-v<version>-universal.apk`; label v1.8 as “planned, not published” if
-   it must stay as an example.
-2. In `docs/releases/apk-naming.md`, mark the v1.8 table as the planned next
-   release, or replace it with a version placeholder. Keep the v1.7 historical
-   note.
+1. Keep this audit as the pre-approval history.
+2. On `feat/auto-update`, update `INSTALL.md` and
+   `docs/releases/apk-naming.md` with the actual v1.8 filename, hash, size, and
+   release link after the signed APK exists.
 3. In `docs/restructure-proposal.md`, leave the historical proposal intact but
-   add a dated note that v1.8 was an example and no v1.8 release exists.
-4. Do not create a v1.8 tag, release, or APK just to make the examples true.
-5. If a v1.8 release is actually planned, bump `versionCode` and `versionName`
-   only with explicit owner approval, build and sign the APK, publish it, and
-   then update the docs with real values.
+   add a dated note that v1.8 was an example until the approved release.
+4. Do not publish v1.8 until all four rollout blockers close and
+   `feat/auto-update` merges to `main`.
+5. Build, sign, publish, and verify the v1.8 release, then check that the docs
+   match the published artifacts.
 
-The underlying state is consistent: v1.7 is the latest release, and v1.8 is a
-future example. The wording does not make that obvious to a reader who does not
-inspect the git history.
+The state has moved from “future example” to “approved release target.” v1.7 is
+still the latest published release until v1.8 ships.
 
 ## Recommendations
 
 1. **Keep the 12-hour check for the first release.** It is a reasonable
    discovery/pause latency for a sideloaded finance app. If battery or request
    volume becomes a measured problem, try 24 hours before 15 days.
-2. **Fix the v1.8 documentation examples on a separate docs branch.** Do not tag
-   or release v1.8 to satisfy a naming example.
+2. **Reconcile the v1.8 documentation with the approved release.** Do not publish
+   v1.8 until the four blockers close and the feature branch merges to `main`.
 3. **Resolve the four rollout blockers in order:** provision the update public
    key, publish the signed feed, complete the old-to-new install test, and move
    the release signing credentials out of source. The exact owner actions are in
