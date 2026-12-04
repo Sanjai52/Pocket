@@ -1,11 +1,11 @@
 # Docs and release structure — proposal
 
-Status: **proposal only**. This branch does not move files, rename APKs, or
-change CI. It records the current state, a target structure, and the guardrails
-needed before a release. The implementation can be split into small branches
-after review.
+Status: **proposal plus Phase 1**. This branch adds `docs/README.md`,
+`INSTALL.md`, and `docs/releases/apk-naming.md`. It does not move files, rename
+APKs, or change CI. The remaining restructuring and guardrails can be split into
+small branches after review.
 
-Branch: `docs/restructure-proposal`, from `readme-refresh` at `bd46c37`.
+Branch: `docs/restructure`, from `readme-refresh` at `bd46c37`.
 Related work: `license/apache-2.0` (Apache 2.0 licensing).
 
 ## Current state
@@ -20,7 +20,8 @@ Related work: `license/apache-2.0` (Apache 2.0 licensing).
 - `docs/releases/` already holds versioned release notes (`v1.6.md`, `v1.7.md`).
 - `docs/brand/` holds the social card, README hero, screenshots, fonts, and
   render tools.
-- `README.md` has Getting Started and Release sections, but no `INSTALL.md`.
+- `README.md` has Getting Started and Release sections. Phase 1 adds a
+  root-level `INSTALL.md`.
 
 ### What is missing or inconsistent
 
@@ -28,8 +29,8 @@ Related work: `license/apache-2.0` (Apache 2.0 licensing).
   check in Gradle or CI.
 - **No release workflow.** CI builds a debug APK; release signing, APK naming,
   checksums, and GitHub release assets are still manual.
-- **No `INSTALL.md`.** Install guidance is split between `README.md` and the
-  release notes.
+- **Install guidance was split.** `README.md` and the release notes carried it;
+  Phase 1 consolidates it in `INSTALL.md`.
 - **APK names drift.** Current examples:
   `Pocket-v1.7-release.apk`, `Pocket-v1.6.5-qr-category-editing.apk`,
   `Pocket-V0.0-qr-test-release.apk`, and `Pocket-upi-diagnostics.apk`.
@@ -127,14 +128,16 @@ Rules:
   include them inside the distributed package. Apache 2.0 requires recipients
   to receive the license and the NOTICE attribution.
 
-The current universal APK is about 34.8 MB because it bundles all four ABIs.
-Keep `-universal` in the name until the project intentionally ships ABI splits.
-See `docs/apk-size-and-abi-findings.md`.
+The canonical rules are in
+[`releases/apk-naming.md`](releases/apk-naming.md). The current universal APK
+is about 34.8 MB because it bundles all four ABIs. Keep `-universal` in the name
+until the project intentionally ships ABI splits. See
+`docs/apk-size-and-abi-findings.md`.
 
 ## INSTALL.md
 
-Create a root-level `INSTALL.md` (discoverable from the repository home) with
-these sections:
+Phase 1 adds a root-level [`INSTALL.md`](../INSTALL.md) (discoverable from the
+repository home). It covers:
 
 1. **Which file do I need?** A table for universal vs ABI-specific APKs, with
    “most phones” and “emulator” guidance.
@@ -209,9 +212,9 @@ Add `.github/workflows/android-release.yml` on `v*` tags:
 
 ## Migration plan
 
-1. **Index and install (no moves).** Add `docs/README.md`, `INSTALL.md`, and
-   `docs/releases/apk-naming.md`; update `README.md` links. This is the smallest
-   useful change.
+1. **Index and install (done in this branch).** `docs/README.md`, `INSTALL.md`,
+   and `docs/releases/apk-naming.md` are added; `README.md` links are updated.
+   No existing page has moved.
 2. **Archive history.** Move `docs/context/`, `docs/chronicles/`, `docs/lag/`,
    and `docs/superpowers/plans/` under `docs/history/`; update links in one
    commit per move. Check `docs/screenshots/home.png` against
@@ -233,9 +236,8 @@ content edits; a content PR should not mix in file moves.
 |---|---|---|
 | `readme-refresh` | Real-screen hero and README media | `main` (current work) |
 | `license/apache-2.0` | LICENSE, NOTICE, README licensing | `readme-refresh` |
-| `docs/restructure-proposal` | This proposal only | `readme-refresh` |
-| `docs/install-and-index` | Phase 1 implementation | after this proposal is approved |
-| `docs/archive-history` | Phase 2 moves | after Phase 1 |
+| `docs/restructure` | Proposal plus Phase 1 install/naming/index docs | `readme-refresh` |
+| `docs/archive-history` | Phase 2 moves | after `docs/restructure` |
 | `ci/format` | Spotless/ktlint | after Phase 1 |
 | `ci/release` | Release workflow and guardrails | after `ci/format` |
 
@@ -254,12 +256,12 @@ Merge order: hero first, then license, then docs/CI in small PRs.
 3. Root `INSTALL.md` (recommended) or `docs/user/install.md` as the canonical
    page.
 4. Spotless + ktlint (recommended) or detekt for the first formatting gate.
-5. Proposal-only first (this branch), or implement Phase 1 in the same review.
+5. Phase 1 is implemented in this branch; decide whether to proceed with the
+   Phase 2 moves, formatting, and release automation.
 
 ## Not in this branch
 
-- No file moves or renames.
-- No `INSTALL.md` yet.
+- No existing file moves or renames.
 - No Gradle, CI, or release-workflow changes.
 - No APK renaming or release-asset changes.
 - No push, merge, or pull request.
