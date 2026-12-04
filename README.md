@@ -113,7 +113,7 @@ checklist are in [`docs/releases/apk-naming.md`](docs/releases/apk-naming.md).
 
 Current release: `releases/Pocket-v1.7-release.apk` (v1.7, versionCode 8).
 The universal APK is about 34.8 MB because it bundles the ML Kit barcode
-scanner; see `docs/apk-size-and-abi-findings.md` for the ABI and size analysis.
+scanner; see `docs/development/apk-size-and-abi-findings.md` for the ABI and size analysis.
 
 ## Performance Notes
 
@@ -122,7 +122,7 @@ of frames and then stop (verified with `dumpsys gfxinfo` settle sampling —
 typically 3–4 frames, frozen). UI-thread stalls (`Slow UI thread`) must read 0
 during switches; residual per-frame cost on emulator-class GPUs is environmental.
 Cold start is ~2 s on emulator, dominated by the intentional ~1.8 s splash
-sequence. See `docs/chronicles/` for full measurement logs.
+sequence. See `docs/history/chronicles/` for full measurement logs.
 
 ## Docs Index
 
@@ -130,11 +130,11 @@ sequence. See `docs/chronicles/` for full measurement logs.
 - [Install guide](INSTALL.md) — which APK to download, checksum, upgrade, and troubleshooting
 - [Project wiki](https://github.com/Sanjai52/Pocket/wiki) — user guide, architecture, backup/export, and release notes
 - `docs/releases/v1.7.md` — current release notes and APK details
-- `docs/apk-size-and-abi-findings.md` — APK size, ABI evidence, and future options
-- `docs/ci-and-git-hooks.md` — GitHub Actions workflow and local hook setup
-- `docs/context/` — QR scanner, payment setup, and category test records
-- `docs/chronicles/` — performance debug history with frame measurements
-- `docs/superpowers/plans/` — implementation plans per feature/fix
+- `docs/development/apk-size-and-abi-findings.md` — APK size, ABI evidence, and future options
+- `docs/development/ci-and-git-hooks.md` — GitHub Actions workflow and local hook setup
+- `docs/history/context/` — QR scanner, payment setup, and category test records
+- `docs/history/chronicles/` — performance debug history with frame measurements
+- `docs/history/plans/` — implementation plans per feature/fix
 
 ## License
 
