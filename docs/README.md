@@ -50,7 +50,8 @@ This is the map for Pocket's documentation. Start with the
 | Topic | Location |
 |---|---|
 | Install, backup, CSV, FAQ | `docs/user/` |
-| Architecture, CI, testing, performance | `docs/development/` |
+| Architecture | `docs/architecture/` |
+| CI, testing, performance | `docs/development/` |
 | Release notes and APK naming | `docs/releases/` |
 | Brand assets and render tools | `docs/brand/` |
 | Dated plans, test records, debug history | `docs/history/` |
