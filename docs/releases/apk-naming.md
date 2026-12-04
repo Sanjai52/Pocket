@@ -36,6 +36,9 @@ the convention above starts with the next release.
   attribution notices.
 - APKs and AABs are build artifacts: they stay out of git. `/releases/` and
   `*.apk` are gitignored; publish the files through GitHub releases.
+- The signed in-app update feed must use the same published APK bytes, exact
+  size, SHA-256, and signer. See
+  [`update-feed.md`](update-feed.md) before publishing the feed.
 
 ## Choosing the file
 
@@ -61,6 +64,8 @@ ABI and size evidence.
 6. Attach the APK, checksum, `LICENSE`, and `NOTICE` to the GitHub release.
 7. Install the release build over the previous version and confirm data is
    preserved.
+8. Publish the signed update feed from the same published bytes; see
+   [`update-feed.md`](update-feed.md).
 
 For download, upgrade, and troubleshooting steps, see
 [`../../INSTALL.md`](../../INSTALL.md).
