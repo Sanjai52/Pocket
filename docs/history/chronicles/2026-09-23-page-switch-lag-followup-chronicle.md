@@ -171,7 +171,7 @@ Ruled out:
   `ui/calendar/CalendarViewModel.kt` (`@Immutable`, Eagerly sharing),
   `ui/home/HomeScreen.kt` (`BalanceCard` extraction),
   `navigation/PocketNavHost.kt` (custom bottom bar),
-  `docs/superpowers/plans/2026-09-23-calendar-load-once.md` (new plan doc).
+  `docs/history/plans/2026-09-23-calendar-load-once.md` (new plan doc).
 - Scratch artifacts live outside the repo: `Temp/opencode/pocket-baseline.apk`,
   `pocket-noindicator.apk`, `PocketNavHost.fixed.kt`, `ui-*.xml`.
 
@@ -237,7 +237,7 @@ weak hardware, to be confirmed by the reporter's physical-device check.
 ## 10. Phase 12 — Calendar load-once (same session)
 
 Reporter hunch: Calendar still feels laggy on switches; proposal: load it once.
-Plan: `docs/superpowers/plans/2026-09-23-calendar-load-once.md`.
+Plan: `docs/history/plans/2026-09-23-calendar-load-once.md`.
 Change (`CalendarViewModel.kt`, 2 lines): both `stateIn` sharing strategies
 `SharingStarted.WhileSubscribed(5000)` → `SharingStarted.Eagerly`. The ViewModel
 is retained by nav saveState, so month data loads once on first visit and
@@ -251,7 +251,7 @@ reporter will notice in daily use if Calendar ever goes stale.
 
 ## 11. Phase 13 — Production test pass (same session)
 
-Plan: `docs/superpowers/plans/2026-09-23-production-test-pass.md`. Fresh install
+Plan: `docs/history/plans/2026-09-23-production-test-pass.md`. Fresh install
 on emulator-5554, every screen driven via scripted taps guided by `uiautomator`
 dumps, state asserted from dump text/bounds after each action.
 
