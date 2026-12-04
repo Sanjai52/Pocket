@@ -41,6 +41,54 @@ Run this full pipeline after ANY app-code change, before reporting done:
 - Never use `git add .` or `git add -A`; add explicit paths so unrelated work
   cannot slip into a commit.
 
+## Branch workflow
+
+- Never edit `main` directly. Create a branch before the first file change.
+- Use `<type>/<slug>` names: `feat/`, `fix/`, `docs/`, `ci/`, `chore/`, or
+  `research/`. The slug is lowercase kebab-case, short, and specific. No spaces,
+  underscores, dates, or issue numbers unless the user asks for them.
+- Before creating a branch, ask: **"Which branch name should I use?"** Offer one
+  recommended name and one alternative. If the user says to choose, use the
+  recommended name and state it before proceeding.
+- Branch from an up-to-date `main` for normal work. Fetch first and confirm the
+  working tree is clean. Do not branch from a stale local `main`.
+- One branch per logical change. Do not reuse a merged branch or mix unrelated
+  work into a feature branch.
+- A child branch is named `research/<parent-topic>-<topic>` and is created from
+  its parent branch, not from `main`. Record the parent in the branch/PR
+  description. A child branch must not be merged to `main` independently.
+- Prefer an isolated worktree for parallel branches so the `main` checkout stays
+  untouched.
+
+## PR and merge workflow
+
+- Never push, open a PR, merge, tag, or release unless the user explicitly asks.
+- Every normal branch gets one PR targeting `main`. A child branch PR targets its
+  parent branch, not `main`; the parent PR remains the only path to `main`.
+- PR titles use Conventional Commits: `type(scope): imperative subject`.
+- Every PR body must contain:
+  - `## Summary` — the smallest useful tree, flow, or pseudocode.
+  - `## Evidence` — before/after proof, commands, dumps, CI, or link-check output.
+  - `## Merge Danger` — **Door:** one-way or two-way, and **Blast Radius:**.
+- Before opening a PR: fetch `origin`, review the diff, resolve conflicts, and
+  confirm the branch contains only the intended files.
+- Wait for every required CI check to pass. Do not merge a red PR or bypass a
+  required check.
+- Merge with a merge commit (`gh pr merge --merge`), never squash or rebase, so
+  the one-file commit history survives. Pin the reviewed head SHA with
+  `--match-head-commit`.
+- To integrate a child research branch, merge its PR into the parent first, then
+  merge the parent PR into `main`. Never merge a child directly to `main`.
+- After merging: fetch `origin/main`, verify the expected files and checks, and
+  fast-forward the local `main`. Do not delete branches unless asked.
+
+## Versioning and releases
+
+- Never bump `versionCode` or `versionName` without explicit permission.
+- When permission is given, bump both together in `app/build.gradle.kts`, update
+  the release notes and APK naming references, and keep the values consistent.
+- Do not tag, publish, or create a release without separate explicit permission.
+
 ## Safety
 
 - Never commit, push, tag, or create PRs/releases unless explicitly asked.
