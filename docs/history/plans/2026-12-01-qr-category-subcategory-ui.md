@@ -13,7 +13,7 @@ was removed from the shared list row because it was redundant.
 
 **Tech Stack:** Kotlin, Jetpack Compose, Material 3, Room-backed `CategoryEntity`/`SubcategoryEntity`, existing `TransactionRepository`, Navigation Compose.
 
-**Spec:** User-approved UI brief in the 2026-12-01 session; prior subcategory model: `docs/superpowers/plans/2026-10-15-subcategory-ledger.md`; current QR record: `docs/context/pay-ui-redesign-test.md`.
+**Spec:** User-approved UI brief in the 2026-12-01 session; prior subcategory model: `docs/history/plans/2026-10-15-subcategory-ledger.md`; current QR record: `docs/history/context/pay-ui-redesign-test.md`.
 
 ## Global Constraints
 
@@ -380,7 +380,7 @@ Open Insights → Spending by Category and confirm the category rows use the sam
 ### Task 7: Full Verification and Test Record
 
 **Files:**
-- Modify: `docs/context/pay-ui-redesign-test.md` or add a focused UI record under `docs/context/`.
+- Modify: `docs/history/context/pay-ui-redesign-test.md` or add a focused UI record under `docs/history/context/`.
 - No source changes unless verification finds a defect.
 
 - [ ] **Step 1: Run the full unit/build pipeline**

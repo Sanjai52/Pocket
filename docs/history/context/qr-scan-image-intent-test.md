@@ -2,7 +2,7 @@
 
 > **Superseded 2026-12-01:** the image-share flow below is historical. The current
 > build opens the selected installed UPI app directly; see
-> `docs/context/pay-ui-redesign-test.md`.
+> `docs/history/context/pay-ui-redesign-test.md`.
 
 Date: 2026-12-01
 Branch: `qr-scan-image-intent` (base `main` at `1cedf86`)

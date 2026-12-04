@@ -2,13 +2,13 @@
 
 > **Superseded (2026-12-02):** this is the historical 2026-09 QR-intent
 > investigation. The shipping v1.6 flow is documented in
-> `docs/context/pay-ui-redesign-test.md`, `docs/context/qr-category-subcategory-ui-test.md`,
+> `docs/history/context/pay-ui-redesign-test.md`, `docs/history/context/qr-category-subcategory-ui-test.md`,
 > and `docs/releases/v1.6.md`.
 
 Date written: 2026-09-24 (events: 19–21 Sept 2026). Branch with all code: `qr-scan`
 (single commit `4ccea0a` on top of `main@c78fbdb`; pushed to origin, never merged).
 Prior art on that branch: `docs/qr-feature.md`,
-`docs/superpowers/plans/2026-09-21-qr-pay-complete-chronicle.md` + 6 related plan docs.
+`docs/history/plans/2026-09-21-qr-pay-complete-chronicle.md` + 6 related plan docs.
 
 ## 1. What the feature was about
 

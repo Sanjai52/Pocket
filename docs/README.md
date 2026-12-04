@@ -16,12 +16,12 @@ This is the map for Pocket's documentation. Start with the
 - [v1.7](releases/v1.7.md)
 - [v1.6](releases/v1.6.md)
 - [APK naming](releases/apk-naming.md)
-- [APK size and ABI findings](apk-size-and-abi-findings.md)
+- [APK size and ABI findings](development/apk-size-and-abi-findings.md)
 
 ## Development
 
 - [Runtime architecture](architecture/pocket-runtime.architecture.html)
-- [CI and Git hooks](ci-and-git-hooks.md)
+- [CI and Git hooks](development/ci-and-git-hooks.md)
 - [Brand render tools](brand/tools/README.md)
 - [Brand screens](brand/screens/) — real Home and Insights captures
 - [Social preview](brand/social-preview.png) and
@@ -29,17 +29,17 @@ This is the map for Pocket's documentation. Start with the
 
 ## User guides
 
-- [CSV export](csv-export.md)
+- [CSV export](user/csv-export.md)
 - [Backup and restore](../README.md#features) — currently covered in the README
 - [Wiki](https://github.com/Sanjai52/Pocket/wiki)
 
 ## History and working notes
 
-- [Project context](context.md)
-- [QR and category test records](context/)
-- [Performance chronicles](chronicles/)
-- [Lag analysis](lag/)
-- [Dated implementation plans](superpowers/plans/)
+- [Project context](history/project-context.md)
+- [QR and category test records](history/context/)
+- [Performance chronicles](history/chronicles/)
+- [Lag analysis](history/lag/)
+- [Dated implementation plans](history/plans/)
 
 ## Planning
 
@@ -49,8 +49,9 @@ This is the map for Pocket's documentation. Start with the
 
 | Topic | Location |
 |---|---|
-| Install, backup, CSV, FAQ | `docs/user/` (or the README until the move) |
-| Architecture, CI, testing, performance | `docs/development/` |
+| Install, backup, CSV, FAQ | `docs/user/` |
+| Architecture | `docs/architecture/` |
+| CI, testing, performance | `docs/development/` |
 | Release notes and APK naming | `docs/releases/` |
 | Brand assets and render tools | `docs/brand/` |
 | Dated plans, test records, debug history | `docs/history/` |
@@ -61,13 +62,13 @@ This is the map for Pocket's documentation. Start with the
 - Use lowercase kebab-case for guide names; date plans and chronicles as
   `YYYY-MM-DD-<topic>.md`; name release notes `vX.Y.md`.
 - Do not commit APKs, AABs, keystores, build output, secrets, or personal data.
-- Put screenshots in `docs/brand/screens/`; do not add a second copy under
-  `docs/screenshots/`.
+- Put current screenshots in `docs/brand/screens/`; older screenshots are
+  archived under `docs/history/screenshots/`. Do not add a second current copy.
 - Update this index when a page is added, moved, or removed.
 - Keep historical records append-only; add a dated correction instead of
   rewriting the record.
 
-The full proposal for moving the remaining pages and adding formatting/release
-guardrails is in [restructure-proposal.md](restructure-proposal.md). This branch
-implements only the index, install guide, and APK naming convention; the file
-moves and CI/format changes are still proposals.
+The full proposal for the target layout is in
+[restructure-proposal.md](restructure-proposal.md). Phase 1 added the index,
+install guide, and APK naming convention; Phase 2 moved the historical and guide
+pages. Formatting CI and release automation remain separate work.

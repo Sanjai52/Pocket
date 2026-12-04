@@ -47,7 +47,7 @@ the convention above starts with the next release.
 
 The current universal APK is about 34.8 MB because it bundles the ML Kit
 barcode scanner. See
-[`../apk-size-and-abi-findings.md`](../apk-size-and-abi-findings.md) for the
+[`../development/apk-size-and-abi-findings.md`](../development/apk-size-and-abi-findings.md) for the
 ABI and size evidence.
 
 ## Release checklist

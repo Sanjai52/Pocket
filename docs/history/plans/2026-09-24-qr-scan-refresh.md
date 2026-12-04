@@ -81,7 +81,7 @@ their phone:
 - [x] **Step 3: Scan a merchant QR** (shop/UPI-verified sticker, NOT personal
   QR) and record: VPA parsed? name shown? category suggested? which PSP opened?
   exact PSP error/success text? callback returned to Pocket?
-- [x] **Step 4: Report results** against `docs/context/qr-scan-perplexity-context.md`
+- [x] **Step 4: Report results** against `docs/history/context/qr-scan-perplexity-context.md`
   Q1–Q5 for the deep-research loop.
 
 ## Self-Review

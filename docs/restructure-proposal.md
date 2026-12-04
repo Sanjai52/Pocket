@@ -1,11 +1,13 @@
 # Docs and release structure — proposal
 
-Status: **proposal plus Phase 1**. This branch adds `docs/README.md`,
-`INSTALL.md`, and `docs/releases/apk-naming.md`. It does not move files, rename
-APKs, or change CI. The remaining restructuring and guardrails can be split into
-small branches after review.
+Status: **Phase 1 plus Phase 2 archive moves.** Phase 1 added `docs/README.md`,
+`INSTALL.md`, and `docs/releases/apk-naming.md`. Phase 2 on
+`docs/archive-history` moved the history and guide pages. Formatting CI was
+evaluated and deferred; release automation still needs a signing/security
+decision.
 
-Branch: `docs/restructure`, from `readme-refresh` at `bd46c37`.
+Branches: `docs/restructure` (Phase 1) and `docs/archive-history` (Phase 2
+moves, from `1aa03e6`).
 Related work: `license/apache-2.0` (Apache 2.0 licensing).
 
 ## Current state
@@ -15,7 +17,7 @@ Related work: `license/apache-2.0` (Apache 2.0 licensing).
 - `.github/workflows/android-ci.yml` runs on every push and pull request:
   `:app:testDebugUnitTest`, `:app:lintDebug`, and `:app:assembleDebug`. It
   uploads the debug APK and the test/lint reports.
-- `docs/ci-and-git-hooks.md` documents that workflow and the local
+- `docs/development/ci-and-git-hooks.md` documents that workflow and the local
   `.githooks/` setup.
 - `docs/releases/` already holds versioned release notes (`v1.6.md`, `v1.7.md`).
 - `docs/brand/` holds the social card, README hero, screenshots, fonts, and
@@ -25,8 +27,11 @@ Related work: `license/apache-2.0` (Apache 2.0 licensing).
 
 ### What is missing or inconsistent
 
-- **No formatting gate.** There is no Spotless, ktlint, detekt, or equivalent
-  check in Gradle or CI.
+- **Formatting gate is deferred.** Spotless/ktlint was evaluated on 2026-12-04.
+  A full baseline would reformat about 70 app files, and ktlint flags Compose
+  PascalCase and the historical `in.pocket.pocket` namespace. That is too much
+  churn immediately before release; revisit with a changed-files ratchet or a
+  dedicated formatting branch.
 - **No release workflow.** CI builds a debug APK; release signing, APK naming,
   checksums, and GitHub release assets are still manual.
 - **Install guidance was split.** `README.md` and the release notes carried it;
@@ -35,13 +40,13 @@ Related work: `license/apache-2.0` (Apache 2.0 licensing).
   `Pocket-v1.7-release.apk`, `Pocket-v1.6.5-qr-category-editing.apk`,
   `Pocket-V0.0-qr-test-release.apk`, and `Pocket-upi-diagnostics.apk`.
   The casing, version depth, and “release” suffix are inconsistent.
-- **Docs are spread across the root and folders.** `docs/` mixes product
-  context, architecture, test records, performance history, release notes,
-  brand assets, and dated plans. `docs/context.md` also overlaps the
-  `docs/context/` folder.
-- **Historical assets are mixed with current ones.** `docs/screenshots/home.png`
-  is older than `docs/brand/screens/` and should be archived or removed after a
-  duplicate check.
+- **Docs were spread across the root and folders.** Phase 2 moved test records,
+  chronicles, lag analysis, and dated plans under `docs/history/`, and guides
+  into `docs/user/` and `docs/development/`. The old `docs/context.md` is now
+  `docs/history/project-context.md`.
+- **Historical assets were mixed with current ones.** The old 540×1200
+  `home.png` is archived under `docs/history/screenshots/`; `docs/brand/screens/`
+  holds the current 720×1495 Home captures. They are not duplicates.
 - **APKs are local, ignored artifacts.** `*.apk` and `/releases/` are
   gitignored. That is correct; APKs belong in GitHub releases, not in git.
   Naming still matters for the local release folder and the release assets.
@@ -58,13 +63,14 @@ where they are useful. Move the rest gradually.
 ```text
 docs/
 ├── README.md                     # one-page docs map: what lives where
+├── architecture/                 # existing runtime diagrams (not moved)
 ├── user/
 │   ├── install.md                # link to /INSTALL.md, or the full guide
 │   ├── backup-and-restore.md
 │   ├── csv-export.md
 │   └── faq.md
 ├── development/
-│   ├── architecture/             # existing diagrams and runtime notes
+│   ├── apk-size-and-abi-findings.md
 │   ├── ci-and-git-hooks.md       # existing
 │   ├── testing.md
 │   └── performance/              # current performance notes
@@ -77,7 +83,9 @@ docs/
     ├── context/                  # test records and investigations
     ├── chronicles/               # dated performance debug history
     ├── lag/                      # prior lag analysis
-    └── plans/                    # dated implementation plans
+    ├── plans/                    # dated implementation plans
+    ├── project-context.md        # former docs/context.md
+    └── screenshots/              # archived old captures
 ```
 
 Rules:
@@ -91,8 +99,8 @@ Rules:
 - Plans and chronicles keep their date prefix: `YYYY-MM-DD-<topic>.md`.
 - Guides use lowercase kebab-case: `backup-and-restore.md`.
 - No APK, AAB, keystore, or generated binary goes into `docs/`.
-- Screenshots live in `docs/brand/screens/` or a user-guide image folder; do not
-  keep a second copy under `docs/screenshots/`.
+- Current screenshots live in `docs/brand/screens/` or a user-guide image
+  folder; older captures live in `docs/history/screenshots/`.
 - `README.md` links to `docs/README.md` and `INSTALL.md`; the docs index links
   back to the project README and wiki.
 
@@ -132,7 +140,7 @@ The canonical rules are in
 [`releases/apk-naming.md`](releases/apk-naming.md). The current universal APK
 is about 34.8 MB because it bundles all four ABIs. Keep `-universal` in the name
 until the project intentionally ships ABI splits. See
-`docs/apk-size-and-abi-findings.md`.
+`docs/development/apk-size-and-abi-findings.md`.
 
 ## INSTALL.md
 
@@ -160,6 +168,11 @@ file name as the release asset.
 The current CI is real and useful; do not replace it. Extend it in stages.
 
 ### Formatting
+
+**Status: deferred (2026-12-04).** A full baseline would reformat about 70 app
+files and flags existing Compose and package naming. That is too much churn
+immediately before release. Revisit after release with a changed-files ratchet or
+a dedicated formatting branch. The plan below is the original proposal.
 
 - Add Spotless with the ktlint formatter for Kotlin, plus XML/JSON/YAML
   formatting where the plugin supports it.
@@ -212,34 +225,38 @@ Add `.github/workflows/android-release.yml` on `v*` tags:
 
 ## Migration plan
 
-1. **Index and install (done in this branch).** `docs/README.md`, `INSTALL.md`,
-   and `docs/releases/apk-naming.md` are added; `README.md` links are updated.
-   No existing page has moved.
-2. **Archive history.** Move `docs/context/`, `docs/chronicles/`, `docs/lag/`,
-   and `docs/superpowers/plans/` under `docs/history/`; update links in one
-   commit per move. Check `docs/screenshots/home.png` against
-   `docs/brand/screens/` and archive or remove the duplicate.
-3. **Move guides.** Move `csv-export.md` and `context.md` into `docs/user/` or
-   `docs/history/`; move `ci-and-git-hooks.md` and
-   `apk-size-and-abi-findings.md` under `docs/development/`. Update the README
-   and wiki links.
-4. **Formatting and release.** Add Spotless, the release workflow, branch
-   protection, and the release checklist. Apply the APK convention starting
-   with the next release, not by renaming old assets.
+1. **Index and install (done on `docs/restructure`).** `docs/README.md`,
+   `INSTALL.md`, and `docs/releases/apk-naming.md` are added; `README.md` links
+   are updated.
+2. **Archive history (done on `docs/archive-history`).** Moved `docs/context/`,
+   `docs/chronicles/`, `docs/lag/`, and `docs/superpowers/plans/` under
+   `docs/history/`; updated links in one commit per move. The old
+   `docs/screenshots/home.png` was archived as
+   `docs/history/screenshots/home.png`; it is older and a different size, so it
+   was not a duplicate.
+3. **Move guides (done on `docs/archive-history`).** Moved `csv-export.md` into
+   `docs/user/`; moved `context.md` to `docs/history/project-context.md`; moved
+   `ci-and-git-hooks.md` and `apk-size-and-abi-findings.md` under
+   `docs/development/`. Updated the README and docs index; wiki links still need
+   an external check.
+4. **Formatting and release (not in this branch).** The formatting trial was
+   deferred after the 70-file baseline. The release workflow, branch protection,
+   and release checklist still need a signing/security decision. Apply the APK
+   convention starting with the next release, not by renaming old assets.
 
 Each step should be its own branch and PR. A move-only PR should not mix in
 content edits; a content PR should not mix in file moves.
 
 ## Branch strategy
 
-| Branch | Purpose | Base |
+| Branch | Purpose | Base / status |
 |---|---|---|
-| `readme-refresh` | Real-screen hero and README media | `main` (current work) |
-| `license/apache-2.0` | LICENSE, NOTICE, README licensing | `readme-refresh` |
-| `docs/restructure` | Proposal plus Phase 1 install/naming/index docs | `readme-refresh` |
-| `docs/archive-history` | Phase 2 moves | after `docs/restructure` |
-| `ci/format` | Spotless/ktlint | after Phase 1 |
-| `ci/release` | Release workflow and guardrails | after `ci/format` |
+| `readme-refresh` | Real-screen hero and README media | done on `main` |
+| `license/apache-2.0` | LICENSE, NOTICE, README licensing | done on `readme-refresh` |
+| `docs/restructure` | Proposal plus Phase 1 install/naming/index docs | done on `readme-refresh` |
+| `docs/archive-history` | Phase 2 archive and guide moves | done on `docs/restructure` |
+| `ci/format` | Spotless/ktlint | not created; deferred |
+| `ci/release` | Release workflow and guardrails | pending signing/security decision |
 
 Naming rules: `feat/`, `fix/`, `docs/`, `ci/`, `release/`, `license/`, then a
 short kebab-case intent. Avoid `ui-restructuring`, `branding`, `misc`, and
@@ -254,14 +271,14 @@ Merge order: hero first, then license, then docs/CI in small PRs.
    `Pocket-Android-v1.8-universal.apk`.
 2. Keep one universal APK for now, or add ARM-only/ABI-split artifacts.
 3. Root `INSTALL.md` (recommended) or `docs/user/install.md` as the canonical
-   page.
-4. Spotless + ktlint (recommended) or detekt for the first formatting gate.
-5. Phase 1 is implemented in this branch; decide whether to proceed with the
-   Phase 2 moves, formatting, and release automation.
+   page. Resolved: Phase 1 uses root `INSTALL.md`.
+4. Formatting gate: deferred after the Spotless/ktlint trial; revisit after
+   release with a changed-files ratchet or a dedicated branch.
+5. Phase 2 moves are implemented on `docs/archive-history`; the release workflow
+   and signing remain open.
 
 ## Not in this branch
 
-- No existing file moves or renames.
 - No Gradle, CI, or release-workflow changes.
 - No APK renaming or release-asset changes.
 - No push, merge, or pull request.
