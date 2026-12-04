@@ -128,9 +128,13 @@ sequence. See `docs/chronicles/` for full measurement logs.
 
 ## License
 
-Pocket is source-available under the [PolyForm Noncommercial License
-1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/), not an OSI
-open-source license. Personal and other noncommercial use is permitted;
-commercial use is not. The full terms are in [LICENSE](LICENSE).
+Pocket is open source under the [Apache License, Version
+2.0](https://www.apache.org/licenses/LICENSE-2.0). The full terms are in
+[LICENSE](LICENSE); copyright and third-party attribution are in
+[NOTICE](NOTICE).
 
-Copyright © 2026 Sanjai52.
+Copyright 2026 Sanjai52.
+
+Third-party components keep their own licenses: the Manrope font is under the
+[SIL Open Font License 1.1](docs/brand/fonts/OFL.txt), and the brand render
+tooling is adapted from Voxa under Apache 2.0 (see [NOTICE](NOTICE)).
