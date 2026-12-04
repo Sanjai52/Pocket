@@ -9,18 +9,29 @@ import `in`.marxen.pocket.data.backup.BackupManager
 import `in`.marxen.pocket.data.local.PocketDatabase
 import `in`.marxen.pocket.data.prefs.PocketPrefs
 import `in`.marxen.pocket.data.repository.TransactionRepository
+import `in`.marxen.pocket.update.StagedUpdate
+import `in`.marxen.pocket.update.UpdateCheckResult
+import `in`.marxen.pocket.update.UpdateDownloadService
+import `in`.marxen.pocket.update.UpdateInstaller
+import `in`.marxen.pocket.update.UpdateNetwork
+import `in`.marxen.pocket.update.UpdateRepository
+import `in`.marxen.pocket.update.UpdateScheduler
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class SettingsViewModel(
     private val prefs: PocketPrefs,
     private val repository: TransactionRepository,
     private val database: PocketDatabase,
     private val context: Context,
+    private val updateRepository: UpdateRepository,
 ) : ViewModel() {
 
     private val backupManager = BackupManager()
@@ -51,6 +62,39 @@ class SettingsViewModel(
         false,
     )
 
+    val autoUpdateEnabled: StateFlow<Boolean> = prefs.autoUpdateEnabled.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5000),
+        true,
+    )
+
+    val stagedUpdate: StateFlow<StagedUpdate?> = prefs.stagedUpdate.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5000),
+        null,
+    )
+
+    private var checkInProgress = false
+
+    private val _updateMessage = MutableStateFlow<String?>(null)
+
+    val updateStatus: StateFlow<String> = combine(
+        autoUpdateEnabled,
+        stagedUpdate,
+        _updateMessage,
+    ) { enabled, staged, message ->
+        when {
+            staged != null -> "Pocket ${staged.versionName} is ready to install"
+            message != null -> message
+            enabled -> "Automatic checks enabled"
+            else -> "Automatic checks off"
+        }
+    }.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5000),
+        "Automatic checks enabled",
+    )
+
     fun setUserName(name: String) {
         val trimmed = name.trim()
         val normalized = if (trimmed.isBlank()) {
@@ -69,6 +113,67 @@ class SettingsViewModel(
 
     fun toggleHideRecentPreview(hide: Boolean) {
         viewModelScope.launch { prefs.setHideRecentPreview(hide) }
+    }
+
+    fun setAutoUpdate(enabled: Boolean) {
+        viewModelScope.launch {
+            prefs.setAutoUpdateEnabled(enabled)
+            withContext(Dispatchers.IO) {
+                UpdateScheduler.ensureScheduled(context, enabled)
+            }
+        }
+    }
+
+    fun checkForUpdates() {
+        if (checkInProgress) return
+        checkInProgress = true
+        viewModelScope.launch {
+            try {
+                val result = updateRepository.check(force = true)
+                _updateMessage.value = when (result) {
+                    is UpdateCheckResult.Available -> {
+                        if (!UpdateNetwork.isUnmetered(context)) {
+                            "Update available. Connect to Wi-Fi to download."
+                        } else {
+                            runCatching { UpdateDownloadService.start(context, result) }.fold(
+                                onSuccess = { "Downloading Pocket ${result.version.versionName}…" },
+                                onFailure = { "Could not start download: ${it.message}" },
+                            )
+                        }
+                    }
+                    is UpdateCheckResult.UpToDate -> "Pocket is up to date"
+                    is UpdateCheckResult.Paused -> result.message ?: "Updates are paused"
+                    is UpdateCheckResult.Rejected -> result.message
+                    is UpdateCheckResult.Failed -> "Could not check for updates. Try again later."
+                    UpdateCheckResult.Skipped -> "Update check skipped"
+                }
+            } catch (e: Exception) {
+                _updateMessage.value = e.message ?: "Update check failed"
+            } finally {
+                checkInProgress = false
+            }
+        }
+    }
+
+    fun canInstallUpdates(): Boolean = UpdateInstaller.canInstall(context)
+
+    fun installUpdate() {
+        val staged = stagedUpdate.value
+        if (staged == null) {
+            _updateMessage.value = "No update is ready to install"
+            return
+        }
+        if (!UpdateInstaller.canInstall(context)) {
+            _updateMessage.value = "Allow Pocket to install unknown apps"
+            return
+        }
+        viewModelScope.launch {
+            runCatching {
+                withContext(Dispatchers.IO) { UpdateInstaller.install(context, staged) }
+            }.onFailure {
+                _updateMessage.value = it.message ?: "Could not start installer"
+            }
+        }
     }
 
     fun deleteAllData(onComplete: () -> Unit) {
@@ -136,10 +241,11 @@ class SettingsViewModel(
         private val repository: TransactionRepository,
         private val database: PocketDatabase,
         private val context: Context,
+        private val updateRepository: UpdateRepository,
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return SettingsViewModel(prefs, repository, database, context) as T
+            return SettingsViewModel(prefs, repository, database, context, updateRepository) as T
         }
     }
 }
