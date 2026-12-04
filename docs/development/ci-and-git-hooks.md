@@ -2,7 +2,7 @@
 
 ## GitHub Actions
 
-Workflow: [`.github/workflows/android-ci.yml`](../.github/workflows/android-ci.yml)
+Workflow: [`.github/workflows/android-ci.yml`](../../.github/workflows/android-ci.yml)
 
 It runs on every push, every pull request, and manual dispatch. The job uses
 JDK 17, Android SDK API 36 with build-tools 36.1.0, Gradle caching, and runs:
