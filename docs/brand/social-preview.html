@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pocket social preview and README hero</title>
+<!--
+  Pocket's 1280 by 640 social card and README hero, one source.
+  Render with tools/render.py; the page follows the contract in tools/README.md.
+
+  Real Pocket v1.7 screens, cropped below the Android status bar:
+    screens/home-before.png   ₹18,420, four rows
+    screens/home-after.png    ₹18,670 with the new Food/Snacks row, FAB clear
+    screens/insights.png      ₹18,670 breakdown
+
+  Story, 8,000 ms: the Pocket lockup fades in (320 to 900), the underline draws
+  and the spark lands (650 to 1450), the two phones settle (1,850 to 2,450), the
+  quick-add card rises over Home (2,550 to 3,050), ₹250 / Food is entered
+  (3,180 to 3,820), Save is pressed (4,200), the card clears (4,620 to 4,980),
+  Home crossfades to the real ₹18,670 state with the new Food/Snacks row
+  (4,620 to 4,980), and the "Saved on device" note holds until 6,900. The static
+  Insights phone rests behind Home from the first phone beat (1,850 to 2,350),
+  so the two-screen composition is complete before the add starts; it simply
+  stays there rather than popping in after the save. The scene fades back to
+  the opening quiet card (7,300 to 7,900), so frame 0 and frame 8,000 match.
+
+  The left lockup is the previous bold Pocket wordmark, not the handwritten
+  study: a clean fade, no clip, no pen. The add interaction is the floating
+  quick-add card, not the full Add Expense screenshot.
+-->
+<style>
+  @font-face{font-family:Manrope;font-weight:200 800;src:url("fonts/Manrope-VariableFont_wght.ttf") format("truetype")}
+  :root{
+    --paper:#F5F0E6;--paper-2:#FBF8F1;--white:#FFFFFF;
+    --green:#1A5C38;--green-deep:#12452B;--green-soft:#2E7D32;--leaf:#8BC34A;
+    --gold:#E8B54A;--ink:#1A1A1A;--muted:#5F6B63;--line:rgba(26,92,56,.15);
+    --food:#FF9800;--groceries:#4CAF50;--transport:#2196F3;--shopping:#9C27B0;--bills:#F44336;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;width:1280px;height:640px;overflow:hidden;background:var(--paper)}
+  body{color:var(--ink);font-family:Manrope,"Segoe UI",system-ui,sans-serif;font-weight:500;position:relative;-webkit-font-smoothing:antialiased}
+  body::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:30;opacity:.035;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E")}
+  .scene{position:absolute;inset:0;overflow:hidden}
+  .halo{position:absolute;left:640px;top:-84px;width:790px;height:790px;border-radius:50%;
+    background:radial-gradient(circle at 44% 38%,rgba(46,125,50,.12),rgba(46,125,50,.04) 44%,rgba(232,181,74,.05) 62%,rgba(245,240,230,0) 72%)}
+  .bg-leaf{position:absolute;left:994px;top:306px;width:160px;height:160px;transform:rotate(-18deg);opacity:.9;pointer-events:none}
+  .bg-leaf2{position:absolute;left:44px;top:398px;width:58px;height:58px;transform:rotate(118deg);opacity:.7;pointer-events:none}
+  .vrule{position:absolute;left:566px;top:96px;width:1px;height:410px;background:linear-gradient(180deg,transparent,rgba(26,92,56,.22) 22%,rgba(26,92,56,.22) 78%,transparent)}
+
+  /* Left: the Pocket lockup, restored from the previous hero. */
+  .left{position:absolute;left:86px;top:80px;width:470px;height:470px}
+  .tile{position:absolute;left:0;top:0;width:88px;height:88px;border-radius:25px;background:var(--white);
+    display:grid;place-items:center;box-shadow:0 0 0 1px rgba(26,92,56,.06),0 2px 0 rgba(255,255,255,.9) inset,
+    0 18px 38px -22px rgba(18,69,43,.48),0 6px 14px -8px rgba(18,69,43,.24)}
+  .tile img{display:block;width:72px;height:72px;object-fit:contain}
+  .word-wrap{position:absolute;left:0;top:96px;width:470px;height:110px}
+  .word{font-size:96px;font-weight:800;line-height:.9;letter-spacing:-.066em;color:var(--green);
+    white-space:nowrap;transform-origin:0 50%;will-change:opacity,transform;padding-top:2px;opacity:0}
+  .underline{position:absolute;left:1px;top:84px;width:318px;height:20px;overflow:visible}
+  .tagline{position:absolute;left:0;top:236px;width:470px;font-size:39px;font-weight:700;line-height:1.08;letter-spacing:-.035em;color:var(--ink);opacity:0;will-change:opacity,transform}
+  .tagline .green{color:var(--green)}
+  .subline{position:absolute;left:0;top:330px;width:430px;font-size:17px;font-weight:500;line-height:1.55;letter-spacing:-.012em;color:var(--muted);opacity:0;will-change:opacity,transform}
+  .subline .strong{color:var(--green);font-weight:700}
+  .footer{position:absolute;left:0;top:420px;width:470px;padding-top:14px;border-top:1px solid var(--line);
+    display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:-.005em}
+  .footer .f{display:flex;align-items:center;gap:5px;white-space:nowrap}
+  .footer svg{width:12px;height:12px;flex:none;color:var(--green)}
+  .footer .dot{width:3px;height:3px;border-radius:50%;background:rgba(26,92,56,.35);flex:none}
+  .footer .android{margin-left:auto;color:var(--green);font-weight:800;letter-spacing:.01em}
+
+  /* Right: two real Pocket screens, plus the floating quick-add card. */
+  .right{position:absolute;left:585px;top:12px;width:695px;height:620px}
+  .phone{position:absolute;transform-origin:50% 50%;will-change:transform,opacity}
+  .phone .frame{position:absolute;inset:0;border-radius:38px;padding:10px;
+    background:linear-gradient(148deg,#1D3126 0%,#132019 48%,#0E1812 100%);
+    box-shadow:0 34px 74px -30px rgba(18,69,43,.64),0 8px 20px -12px rgba(18,69,43,.42)}
+  .phone .frame::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 1px rgba(255,255,255,.03)}
+  .phone .screen{position:relative;width:100%;height:100%;border-radius:29px;overflow:hidden;background:var(--paper-2);isolation:isolate}
+  .phone.front{left:230px;top:4px;width:300px;height:610px;z-index:3;opacity:0}
+  .phone.back{left:396px;top:52px;width:250px;height:510px;z-index:2;opacity:0}
+  .phone.back .frame{border-radius:33px;padding:8px;box-shadow:0 26px 56px -28px rgba(18,69,43,.5)}
+  .phone.back .screen{border-radius:25px}
+  .phone .shot{position:absolute;left:0;top:0;width:100%;height:auto;display:block;z-index:1;will-change:opacity}
+  .cam{position:absolute;left:50%;top:2px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;
+    background:#0A130E;z-index:6;opacity:.9;box-shadow:inset 0 1px 1px rgba(255,255,255,.18),0 0 0 1px rgba(10,19,14,.12)}
+  .phone.back .cam{width:5px;height:5px;margin-left:-2.5px;top:2px}
+
+  /* The previous quick-add card, unchanged in spirit: it types, chooses, saves. */
+  .add-card{position:absolute;left:0;top:220px;width:380px;height:300px;background:var(--white);border-radius:24px;padding:18px 20px;
+    border:1px solid rgba(26,92,56,.08);z-index:6;opacity:0;will-change:transform,opacity;
+    box-shadow:0 0 0 1px rgba(26,92,56,.035),0 34px 70px -26px rgba(18,69,43,.38),0 10px 24px -14px rgba(18,69,43,.24)}
+  .ac-head{display:flex;align-items:center;justify-content:space-between;height:22px;color:var(--ink)}
+  .ac-head .back{width:18px;height:18px;display:grid;place-items:center;color:var(--ink)}
+  .ac-head .back svg{width:15px;height:15px}
+  .ac-head .title{font-size:16px;font-weight:800;letter-spacing:-.03em}
+  .ac-head .spacer{width:18px;height:18px}
+  .seg{display:flex;height:28px;border-radius:9px;background:#F1ECE1;padding:2px;margin-top:8px}
+  .seg div{flex:1;display:grid;place-items:center;border-radius:7px;font-size:9px;font-weight:800;color:#748077}
+  .seg .on{background:var(--green);color:#fff;box-shadow:0 2px 5px rgba(18,69,43,.22)}
+  .ac-label{font-size:8px;font-weight:800;letter-spacing:.10em;text-transform:uppercase;color:#849088;margin-top:10px}
+  .amount-row{display:flex;align-items:baseline;height:46px;margin-top:1px;font-size:38px;font-weight:800;letter-spacing:-.05em;line-height:1.1;color:var(--ink)}
+  .amount-row .rupee{font-size:23px;font-weight:800;color:var(--green);margin-right:2px}
+  #amount{color:#C9C2B4}
+  .caret{width:2px;height:28px;background:var(--green);margin-left:2px;align-self:center;opacity:0}
+  .cats{display:flex;gap:6px;margin-top:5px}
+  .cat{flex:1;height:33px;border-radius:9px;border:1px solid #E6E0D5;background:#FCFAF6;display:flex;align-items:center;justify-content:center;gap:4px;
+    font-size:7.8px;font-weight:800;color:#4F5A52;white-space:nowrap}
+  .cat svg{width:12px;height:12px;display:block;flex:none}
+  .cat.sel{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 4px 10px -4px rgba(18,69,43,.55)}
+  .date-row{display:flex;align-items:center;gap:5px;height:20px;margin-top:8px;padding-top:7px;border-top:1px solid #EEE8DD;font-size:8.5px;font-weight:700;color:var(--muted);opacity:0}
+  .date-row svg{width:11px;height:11px;color:var(--green)}
+  .date-row .chev{margin-left:auto;color:#A8B0A9;font-size:9px}
+  .save{width:100%;height:42px;border-radius:11px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;
+    margin-top:9px;font-size:12px;font-weight:800;letter-spacing:-.01em;box-shadow:0 7px 15px -6px rgba(18,69,43,.55);transform-origin:50% 50%}
+  .save .tick{width:14px;height:14px;display:none}
+  .save.is-saved{background:var(--green-deep)}
+  .save.is-saved .tick{display:block}
+
+  /* The quiet proof that the save stayed on the phone. */
+  .saved{position:absolute;left:0;top:120px;width:250px;height:64px;border-radius:15px;background:var(--white);
+    border:1px solid rgba(26,92,56,.10);display:flex;align-items:center;gap:10px;padding:0 14px;z-index:8;opacity:0;
+    box-shadow:0 20px 40px -22px rgba(18,69,43,.40),0 4px 12px -8px rgba(18,69,43,.18);will-change:opacity,transform}
+  .saved .ok{width:30px;height:30px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:none}
+  .saved .ok svg{width:16px;height:16px;color:#fff}
+  .saved .copy b{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.015em;line-height:1.15}
+  .saved .copy span{display:block;font-size:8.5px;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.2}
+  .saved .lock{margin-left:auto;width:14px;height:14px;color:var(--green);opacity:.8;flex:none}
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="halo"></div>
+  <svg class="bg-leaf" viewBox="0 0 160 160" aria-hidden="true">
+    <defs><linearGradient id="bleaf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1A5C38" stop-opacity=".14"/><stop offset="1" stop-color="#1A5C38" stop-opacity=".03"/></linearGradient></defs>
+    <path d="M18 142C24 86 64 38 132 20c-4 62-38 108-96 124" fill="url(#bleaf)"/>
+    <path d="M26 134C46 96 76 62 116 36" fill="none" stroke="#1A5C38" stroke-opacity=".16" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>
+  <svg class="bg-leaf2" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M8 56C12 34 28 14 54 8c-2 24-16 42-40 48" fill="#1A5C38" opacity=".055"/>
+    <path d="M12 52C22 36 34 22 48 14" fill="none" stroke="#1A5C38" stroke-opacity=".12" stroke-width="1.2" stroke-linecap="round"/>
+  </svg>
+  <div class="vrule"></div>
+
+  <div class="left">
+    <div class="tile" data-safe="icon"><img src="icon-256.png" alt="Pocket"></div>
+    <div class="word-wrap" data-safe="wordmark">
+      <div class="word" id="word">Pocket</div>
+      <svg class="underline" viewBox="0 0 344 20" aria-hidden="true">
+        <path id="under" d="M3 13C75 4 172 17 304 8" fill="none" stroke="#1A5C38" stroke-width="4" stroke-linecap="round"/>
+        <g id="spark" transform="translate(316 5) scale(0)" opacity="0">
+          <path d="M0 -11C1.4 -3 3 -1.4 11 0 3 1.4 1.4 3 0 11-1.4 3-3 1.4-11 0-3-1.4-1.4-3 0-11Z" fill="#E8B54A"/>
+        </g>
+      </svg>
+    </div>
+    <div class="tagline" id="tagline" data-safe="tagline">Small steps.<br><span class="green">A better tomorrow.</span></div>
+    <div class="subline" id="subline" data-safe="subline">Track spending in seconds.<br><span class="strong">Private, offline, and yours.</span></div>
+    <div class="footer" data-safe="footer">
+      <span class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Private by default</span>
+      <span class="dot"></span>
+      <span class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Works offline</span>
+      <span class="dot"></span>
+      <span class="f">No ads</span>
+      <span class="android">Android</span>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="phone back" id="backPhone" aria-hidden="true">
+      <div class="frame"><div class="screen">
+        <div class="cam"></div>
+        <img class="shot" src="screens/insights.png" alt="Pocket Insights after the expense">
+      </div></div>
+    </div>
+
+    <div class="phone front" id="frontPhone">
+      <div class="frame"><div class="screen">
+        <div class="cam"></div>
+        <img class="shot" id="shotBefore" src="screens/home-before.png" alt="Pocket Home before the expense">
+        <img class="shot" id="shotAfter" src="screens/home-after.png" alt="Pocket Home after the ₹250 Food expense, total ₹18,670">
+      </div></div>
+    </div>
+
+    <div class="add-card" id="addCard" data-safe="add expense card">
+      <div class="ac-head">
+        <span class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
+        <span class="title">Add Expense</span>
+        <span class="spacer"></span>
+      </div>
+      <div class="seg"><div class="on">Expense</div><div>Income</div></div>
+      <div class="ac-label">Amount</div>
+      <div class="amount-row"><span class="rupee">₹</span><span id="amount">0</span><span class="caret" id="caret"></span></div>
+      <div class="ac-label" style="margin-top:3px">Category</div>
+      <div class="cats">
+        <div class="cat" id="catFood"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M4 3v4a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 2-2 6 0 8v10"/></svg>Food</div>
+        <div class="cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Groceries</div>
+        <div class="cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 9h16M7 17v3M17 17v3M7 13h.01M17 13h.01"/></svg>Transport</div>
+        <div class="cat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg>More</div>
+      </div>
+      <div class="date-row" id="dateRow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Today · 3 December<span class="chev">▾</span></div>
+      <div class="save" id="save"><span id="saveText">Save expense</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    </div>
+
+    <div class="saved" id="savedBadge" data-safe="saved on device">
+      <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div class="copy"><b>Saved on device</b><span>₹250 · Food · Snacks</span></div>
+      <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+    </div>
+  </div>
+</div>
+
+<script src="tools/og-guides.js"></script>
+<script>
+  (() => {
+    const T = 8000;
+    const STILL_T = 6400;
+    window.DURATION = T;
+    window.STILL_T = STILL_T;
+    const $ = id => document.getElementById(id);
+    const clamp = x => Math.max(0, Math.min(1, x));
+    const span = (t, a, b) => clamp((t - a) / (b - a));
+    const easeOut = x => 1 - Math.pow(1 - x, 3);
+    const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+    const word = $('word');
+    const under = $('under');
+    const spark = $('spark');
+    const tagline = $('tagline');
+    const subline = $('subline');
+    const front = $('frontPhone');
+    const back = $('backPhone');
+    const before = $('shotBefore');
+    const after = $('shotAfter');
+    const addCard = $('addCard');
+    const amount = $('amount');
+    const caret = $('caret');
+    const catFood = $('catFood');
+    const dateRow = $('dateRow');
+    const save = $('save');
+    const saveText = $('saveText');
+    const savedBadge = $('savedBadge');
+
+    const underLen = under.getTotalLength();
+    under.style.strokeDasharray = `${underLen} ${underLen}`;
+    under.style.strokeDashoffset = String(underLen);
+
+    function render(t) {
+      const out = easeInOut(span(t, 7300, 7900));
+      const keep = 1 - out;
+
+      // The restored lockup: a clean face, no handwriting, no clip.
+      const wIn = easeOut(span(t, 320, 900));
+      word.style.opacity = String(wIn * keep);
+      word.style.transform = `translateY(${8 * (1 - wIn)}px)`;
+      const uIn = easeOut(span(t, 650, 1250));
+      under.style.strokeDashoffset = String(underLen * (1 - uIn));
+      under.style.opacity = uIn > 0 ? String(keep) : '0';
+      const sIn = easeOut(span(t, 1150, 1450));
+      spark.setAttribute('transform', `translate(316 5) rotate(${18 * (1 - sIn)}) scale(${sIn})`);
+      spark.style.opacity = sIn > 0 ? String(keep) : '0';
+
+      const tg = easeOut(span(t, 1250, 1650));
+      tagline.style.opacity = String(tg * keep);
+      tagline.style.transform = `translateY(${10 * (1 - tg)}px)`;
+      const sg = easeOut(span(t, 1450, 1850));
+      subline.style.opacity = String(sg * keep);
+      subline.style.transform = `translateY(${8 * (1 - sg)}px)`;
+
+      // The two real screens settle in; the Insights phone stays static and
+      // only joins once the updated Home is on screen.
+      const fp = easeOut(span(t, 1950, 2450));
+      const frontFloat = 1.7 * Math.sin((t - 1500) / 980);
+      front.style.opacity = String(fp * keep);
+      front.style.transform = `translateY(${30 * (1 - fp) + frontFloat}px) rotate(${-6 + 1.5 * fp}deg)`;
+      const bp = easeOut(span(t, 1850, 2350));
+      const backFloat = 2 * Math.sin((t - 1800) / 1120);
+      back.style.opacity = String(0.94 * bp * keep);
+      back.style.transform = `translate(${20 * (1 - bp)}px, ${12 * (1 - bp) + backFloat}px) rotate(${7 + bp}deg)`;
+
+      // The card floats over Home, types, chooses, saves, and clears.
+      const ci = easeOut(span(t, 2550, 3050));
+      const co = easeInOut(span(t, 4620, 4980));
+      const press = Math.sin(Math.PI * span(t, 4200, 4380));
+      addCard.style.opacity = String(ci * (1 - co) * keep);
+      addCard.style.transform = `translate(${230 * co}px, ${-40 * co}px) scale(${(0.965 + 0.035 * ci - 0.015 * press) * (1 - 0.18 * co)})`;
+
+      const typed = t < 3180 ? '' : t < 3300 ? '2' : t < 3420 ? '25' : '250';
+      amount.textContent = typed || '0';
+      amount.style.color = typed ? 'var(--ink)' : '#C9C2B4';
+      caret.style.opacity = (t >= 3100 && t < 3600 && Math.floor(t / 420) % 2 === 0) ? '1' : '0';
+      const sel = t >= 3520;
+      catFood.classList.toggle('sel', sel);
+      const pop = sel ? 1 + 0.045 * Math.sin(Math.PI * span(t, 3520, 3670)) : 1;
+      catFood.style.transform = `scale(${pop.toFixed(4)})`;
+      dateRow.style.opacity = String(easeOut(span(t, 3600, 3820)));
+
+      const isSaved = t >= 4380;
+      save.classList.toggle('is-saved', isSaved);
+      saveText.textContent = isSaved ? 'Saved' : 'Save expense';
+
+      // Home swaps to the real after state as the card clears.
+      const swap = easeInOut(span(t, 4620, 4980));
+      before.style.opacity = String(1 - swap);
+      after.style.opacity = String(swap);
+
+      // The quiet proof.
+      const bi = easeOut(span(t, 4980, 5300));
+      const bo = easeInOut(span(t, 6900, 7200));
+      savedBadge.style.opacity = String(bi * (1 - bo));
+      savedBadge.style.transform = `translateY(${8 * (1 - bi)}px) scale(${0.975 + 0.025 * bi})`;
+    }
+
+    window.render = render;
+
+    const params = new URLSearchParams(location.search);
+    const initial = params.has('t') ? +params.get('t') : (params.has('still') ? STILL_T : 0);
+    render(initial);
+
+    const images = [...document.images];
+    const loaded = images.map(img => img.complete ? Promise.resolve() : new Promise(resolve => {
+      img.addEventListener('load', resolve, { once: true });
+      img.addEventListener('error', resolve, { once: true });
+    }));
+    Promise.all(loaded).then(() => document.fonts.ready).then(() => {
+      render(initial);
+      window.READY = true;
+    }).catch(() => {
+      render(initial);
+      window.READY = true;
+    });
+
+    if (!params.has('t') && !params.has('still') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const started = performance.now();
+      const tick = now => { render((now - started) % T); requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }
+  })();
+</script>
+</body>
+</html>

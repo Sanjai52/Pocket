@@ -31,6 +31,16 @@ Run this full pipeline after ANY app-code change, before reporting done:
 - Bottom tabs (1080x2400): Home (135,2278), Calendar (405,2278),
   Insights (675,2278), Settings (945,2278). Re-dump if layout shifts.
 
+## Commit hygiene
+
+- Commit one file per commit. Stage one path, commit it, then move to the next
+  path. Do not bundle multiple files into a single commit, even when they belong
+  to the same change.
+- Keep the commit message specific to that file. When a generated artifact
+  depends on a source file, give the source and the artifact their own commits.
+- Never use `git add .` or `git add -A`; add explicit paths so unrelated work
+  cannot slip into a commit.
+
 ## Safety
 
 - Never commit, push, tag, or create PRs/releases unless explicitly asked.

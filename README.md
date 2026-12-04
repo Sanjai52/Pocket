@@ -1,13 +1,10 @@
 # Pocket
 
+<p align="center"><img src="docs/brand/hero.gif" width="720" alt="Logging a ₹250 Food expense in Pocket and watching the month total update"></p>
+
 A personal expense manager for Android. Track daily spending by category and
 subcategory, browse a calendar of transactions, and review insights with
 category breakdowns, savings, and investment ledgers — all offline, all on-device.
-
-
-<p align="center">
-  <img src="docs/screenshots/home.png" width="170" alt="Home">
-</p>
 
 ## Features
 
@@ -131,4 +128,9 @@ sequence. See `docs/chronicles/` for full measurement logs.
 
 ## License
 
-Personal use only.
+Pocket is source-available under the [PolyForm Noncommercial License
+1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/), not an OSI
+open-source license. Personal and other noncommercial use is permitted;
+commercial use is not. The full terms are in [LICENSE](LICENSE).
+
+Copyright © 2026 Sanjai52.
