@@ -1,5 +1,11 @@
 package `in`.marxen.pocket.ui.settings
 
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -27,6 +33,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -40,6 +47,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -52,6 +60,10 @@ import `in`.marxen.pocket.ui.theme.PocketTextSecondary
 fun SettingsScreen(viewModel: SettingsViewModel) {
     val userName by viewModel.userName.collectAsState()
     val backupMessage by viewModel.backupMessage.collectAsState()
+    val autoUpdateEnabled by viewModel.autoUpdateEnabled.collectAsState()
+    val stagedUpdate by viewModel.stagedUpdate.collectAsState()
+    val updateStatus by viewModel.updateStatus.collectAsState()
+    val context = LocalContext.current
 
     var showDeleteDialog by remember { mutableStateOf(false) }
     var showNameDialog by remember { mutableStateOf(false) }
@@ -75,6 +87,14 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
     ) { uri ->
         uri?.let { viewModel.exportCsv(it) }
     }
+
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+    ) { }
+
+    val installPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult(),
+    ) { viewModel.installUpdate() }
 
     LaunchedEffect(backupMessage) {
         backupMessage?.let {
@@ -156,6 +176,74 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
                 value = null,
                 onClick = { showDeleteDialog = true },
             )
+
+            HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+
+            SectionHeader("Updates")
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(36.dp)
+                        .clip(CircleShape)
+                        .background(Color(0xFF0984E3).copy(alpha = 0.15f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(text = "\uD83D\uDD04", fontSize = 18.sp)
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(text = "Automatic updates", style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        text = "Checks periodically; downloads on Wi-Fi",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = PocketTextSecondary,
+                    )
+                }
+                Switch(
+                    checked = autoUpdateEnabled,
+                    onCheckedChange = { enabled ->
+                        if (enabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
+                            PackageManager.PERMISSION_GRANTED
+                        ) {
+                            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                        }
+                        viewModel.setAutoUpdate(enabled)
+                    },
+                )
+            }
+
+            UpdateCheckRow(
+                status = updateStatus,
+                onClick = { viewModel.checkForUpdates() },
+            )
+
+            val staged = stagedUpdate
+            if (staged != null) {
+                TextButton(
+                    onClick = {
+                        if (viewModel.canInstallUpdates()) {
+                            viewModel.installUpdate()
+                        } else {
+                            installPermissionLauncher.launch(
+                                Intent(
+                                    Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                    Uri.parse("package:${context.packageName}"),
+                                ),
+                            )
+                        }
+                    },
+                    modifier = Modifier.padding(start = 44.dp),
+                ) {
+                    Text("Install Pocket ${staged.versionName}")
+                }
+            }
 
             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 
@@ -301,5 +389,43 @@ private fun SettingsRowWithIcon(
                 tint = PocketTextSecondary.copy(alpha = 0.5f),
             )
         }
+    }
+}
+
+@Composable
+private fun UpdateCheckRow(
+    status: String,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .clip(CircleShape)
+                .background(Color(0xFF0984E3).copy(alpha = 0.15f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(text = "\uD83D\uDD0E", fontSize = 18.sp)
+        }
+        Spacer(modifier = Modifier.width(12.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(text = "Check for updates", style = MaterialTheme.typography.bodyLarge)
+            Text(
+                text = status,
+                style = MaterialTheme.typography.bodySmall,
+                color = PocketTextSecondary,
+            )
+        }
+        Icon(
+            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = null,
+            tint = PocketTextSecondary.copy(alpha = 0.5f),
+        )
     }
 }

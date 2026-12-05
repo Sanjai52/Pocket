@@ -13,10 +13,16 @@ build it from source.
 | `Pocket-v1.8-armeabi-v7a.apk` | Older 32-bit ARM phones, when an ABI-specific build is published. |
 | `Pocket-v1.8.0-test-<slug>.apk` | A named test build. Not a daily-use build. |
 
-The current v1.7 release uses the older name
-`Pocket-v1.7-release.apk`; existing releases keep their original file names.
-New builds use the convention in
+v1.8 is the current release and the first build to use the convention above.
+The v1.7 release keeps its historical name, `Pocket-v1.7-release.apk`; existing
+releases keep their original file names. The naming rules are in
 [`docs/releases/apk-naming.md`](docs/releases/apk-naming.md).
+
+The current v1.8 universal APK is 35,974,862 bytes. Its SHA-256 is:
+
+```text
+2e6037df493ae18f3bc02a3c2a988835698bf3999813a68f1fe7f8e230ffd533
+```
 
 If you are unsure, choose the universal APK.
 
@@ -79,6 +85,16 @@ Do not mix debug and release builds. They are signed with different keys, so
 Android rejects one over the other with a signature error. Uninstall the old
 build first only if you accept losing its data.
 
+## Update from inside Pocket
+
+v1.8 and later can check **Settings → Updates**. Pocket checks a signed feed,
+downloads only on Wi-Fi or another unmetered network, and opens Android's
+installer for confirmation. It never installs silently.
+
+See [How to update Pocket in the app](docs/user/auto-update.md) for the steps,
+permissions, and troubleshooting. Manual APK upgrades remain the fallback for
+v1.7 and earlier, which do not contain the updater.
+
 ## Build from source
 
 Prerequisites: JDK 17, Android SDK with API 36, and a device or emulator.
@@ -96,7 +112,7 @@ need the signing configuration described in the [README](README.md#release).
 | Symptom | What to do |
 |---|---|
 | `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | The installed app has a different signing key. Install the official release build, or uninstall the old build (data loss). |
-| `INSTALL_FAILED_INSUFFICIENT_STORAGE` | Free space on the phone; the universal APK is about 35 MB. |
+| `INSTALL_FAILED_INSUFFICIENT_STORAGE` | Free space on the phone; the universal APK is about 36 MB. |
 | “App not installed” | Try the universal APK. Check that the download is complete and the SHA-256 matches. |
 | “App not installed” after a downgrade | Android blocks older versions. Install the newer build, or uninstall the current app first. |
 | QR scanning or camera fails | Check the camera permission in Android settings; the bundled scanner works offline. |

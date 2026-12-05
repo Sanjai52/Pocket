@@ -5,6 +5,12 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+fun configValue(name: String): String? =
+    providers.gradleProperty(name)
+        .orElse(providers.environmentVariable(name))
+        .orNull
+        ?.takeIf { it.isNotBlank() }
+
 android {
     namespace = "in.marxen.pocket"
     compileSdk = 36
@@ -13,25 +19,48 @@ android {
         applicationId = "in.marxen.pocket"
         minSdk = 26
         targetSdk = 36
-        versionCode = 8
-        versionName = "1.7"
+        versionCode = 9
+        versionName = "1.8"
     }
 
+    val releaseStoreFile = configValue("POCKET_RELEASE_STORE_FILE")
+    val releaseStorePassword = configValue("POCKET_RELEASE_STORE_PASSWORD")
+    val releaseKeyAlias = configValue("POCKET_RELEASE_KEY_ALIAS")
+    val releaseKeyPassword = configValue("POCKET_RELEASE_KEY_PASSWORD")
+    val releaseSigningConfigured = releaseStoreFile != null &&
+        releaseStorePassword != null &&
+        releaseKeyAlias != null &&
+        releaseKeyPassword != null
+
     signingConfigs {
-        create("release") {
-            storeFile = file("pocket-release.jks")
-            storePassword = "pocket123"
-            keyAlias = "pocket"
-            keyPassword = "pocket123"
+        if (releaseSigningConfigured) {
+            create("release") {
+                storeFile = rootProject.file(releaseStoreFile)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
         }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = signingConfigs.findByName("release")
             vcsInfo {
                 include = false
+            }
+        }
+    }
+
+    tasks.matching { it.name == "packageRelease" }.configureEach {
+        doFirst {
+            if (!releaseSigningConfigured) {
+                throw GradleException(
+                    "Release signing is not configured. Set POCKET_RELEASE_STORE_FILE, " +
+                        "POCKET_RELEASE_STORE_PASSWORD, POCKET_RELEASE_KEY_ALIAS, and " +
+                        "POCKET_RELEASE_KEY_PASSWORD in ~/.gradle/gradle.properties or the environment.",
+                )
             }
         }
     }
@@ -70,6 +99,7 @@ dependencies {
     implementation(libs.androidx.camera.view)
     implementation(libs.mlkit.barcode.scanning)
     implementation(libs.zxing.core)
+    implementation(libs.tink.android)
 
     ksp(libs.androidx.room.compiler)
 

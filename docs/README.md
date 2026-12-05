@@ -7,20 +7,30 @@ This is the map for Pocket's documentation. Start with the
 ## Start here
 
 - [Install Pocket](../INSTALL.md) — which APK, checksum, upgrade, troubleshooting
-- [Latest release notes](releases/v1.7.md) — v1.7 changes and APK details
+- [Update Pocket in the app](user/auto-update.md) — in-app check, Wi-Fi
+  download, and install confirmation
+- [Latest release notes](releases/v1.8.md) — v1.8 changes and APK details
 - [Project wiki](https://github.com/Sanjai52/Pocket/wiki) — user guide and
   long-form notes
 
 ## Releases
 
+- [v1.8](releases/v1.8.md)
 - [v1.7](releases/v1.7.md)
 - [v1.6](releases/v1.6.md)
 - [APK naming](releases/apk-naming.md)
+- [Publishing a signed update feed](releases/update-feed.md)
+- [Auto-update rollout runbook](releases/auto-update-rollout.md) — four release
+  blockers and owner actions
 - [APK size and ABI findings](development/apk-size-and-abi-findings.md)
 
 ## Development
 
 - [Runtime architecture](architecture/pocket-runtime.architecture.html)
+- [Auto-update reference](development/auto-update.md)
+- [Auto-update design](development/auto-update-design.md)
+- [Auto-update research](development/auto-update-research.md) — 12-hour checks,
+  signing versus polling, industry comparison, Voxa lineage, and v1.8 audit
 - [CI and Git hooks](development/ci-and-git-hooks.md)
 - [Brand render tools](brand/tools/README.md)
 - [Brand screens](brand/screens/) — real Home and Insights captures
@@ -29,6 +39,7 @@ This is the map for Pocket's documentation. Start with the
 
 ## User guides
 
+- [Update Pocket in the app](user/auto-update.md)
 - [CSV export](user/csv-export.md)
 - [Backup and restore](../README.md#features) — currently covered in the README
 - [Wiki](https://github.com/Sanjai52/Pocket/wiki)
