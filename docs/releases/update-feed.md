@@ -120,7 +120,7 @@ the repository or in a temporary directory that is not committed.
       "abi": "universal",
       "url": "https://github.com/Sanjai52/Pocket/releases/download/v1.8/Pocket-v1.8-universal.apk",
       "sha256": "<64-lowercase-or-uppercase-hex>",
-      "sizeBytes": 34827660,
+      "sizeBytes": 35974862,
       "signerSha256": "<64-hex-certificate-digest>"
     }
   ]
