@@ -4,9 +4,9 @@ This guide shows how to check for, download, and install a Pocket update from
 inside the app. The update still opens Android's installer; Pocket never
 installs anything silently.
 
-> **Availability:** the updater is implemented on `feat/auto-update` but is not
-> part of the published v1.7 build. Until a release includes it, use the manual
-> APK steps in [Install Pocket](../../INSTALL.md).
+> **Availability:** v1.8 and later include the updater. The official v1.7 and
+> earlier releases do not, so install v1.8 manually once from the release page
+> using the steps in [Install Pocket](../../INSTALL.md).
 
 ## Before you start
 
