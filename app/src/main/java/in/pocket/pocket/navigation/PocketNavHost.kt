@@ -202,6 +202,7 @@ fun PocketNavHost(appContainer: AppContainer) {
             appContainer.repository,
             appContainer.database,
             context,
+            appContainer.updateRepository,
         ),
     )
 
