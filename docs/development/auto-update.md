@@ -40,12 +40,12 @@ The pinned release key is configured in
 | Setting | Current value |
 |---|---|
 | Key ID | `pocket-update-2026-01` |
-| Public key | Empty placeholder; the updater fails closed |
+| Public key | `h6DvZtk7rmx+yP0KsADwObgg8fw7GkdPdC/CHXVGDqU=` |
 | Expected key format | Base64 of the raw 32-byte Ed25519 public key |
 
-`PUBLIC_KEY_BASE64` must not be an X.509 `SubjectPublicKeyInfo` blob. Until the
-release key is provisioned, every real feed fails with `Unknown update signing
-key`.
+`PUBLIC_KEY_BASE64` must not be an X.509 `SubjectPublicKeyInfo` blob. A feed
+signed by a different key, or an envelope with an unknown `keyId`, is rejected
+with `Unknown update signing key`.
 
 ## Feed envelope
 
@@ -94,7 +94,7 @@ The payload uses camelCase field names. A non-paused feed looks like this:
       "abi": "universal",
       "url": "https://github.com/Sanjai52/Pocket/releases/download/v1.8/Pocket-v1.8-universal.apk",
       "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
-      "sizeBytes": 34827660,
+      "sizeBytes": 35974862,
       "signerSha256": "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789"
     }
   ]
@@ -306,10 +306,8 @@ These are current implementation boundaries, not future promises:
 - Only one pinned update key exists. There is no feed-driven key rotation or
   revocation list; rotating the key requires shipping a new app version that
   trusts the new key.
-- `UpdateKeys.PUBLIC_KEY_BASE64` is empty in this branch, so a real feed fails
-  closed until the release key is provisioned.
-- The `update-feed` release and `stable.json` asset do not exist yet. A manual
-  check currently reaches GitHub and fails with HTTP 404.
+- The update feed is hosted on GitHub. The client has no offline or
+  alternative-mirror check.
 - There is no metered-network download override. A manual check on a metered
   network tells the user to connect to Wi-Fi.
 - There is no download resume, retry backoff, or per-ABI size cap.
