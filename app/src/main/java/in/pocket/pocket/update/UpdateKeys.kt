@@ -11,7 +11,7 @@ import java.util.Base64
 object UpdateKeys {
     const val KEY_ID = "pocket-update-2026-01"
 
-    private const val PUBLIC_KEY_BASE64 = ""
+    private const val PUBLIC_KEY_BASE64 = "h6DvZtk7rmx+yP0KsADwObgg8fw7GkdPdC/CHXVGDqU="
 
     fun publicKeys(): Map<String, ByteArray> {
         if (PUBLIC_KEY_BASE64.isBlank()) return emptyMap()
