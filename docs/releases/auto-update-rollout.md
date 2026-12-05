@@ -1,10 +1,11 @@
 # Auto-Update Rollout Runbook
 
-Status: release runbook; documentation only on this child branch. The v1.8 /
-versionCode 9 release was approved on 2026-12-04; implementation and release
-happen on `feat/auto-update` after this child merges.
-Date: 2026-12-04.
-Branch: `research/auto-update-rollout`, a child of `feat/auto-update`.
+Status: completed for v1.8 / versionCode 9 on 2026-12-05. All four blockers are
+closed; implementation, end-to-end testing, and release publication are on
+`feat/auto-update` and `main`.
+Date: 2026-12-05 (original runbook: 2026-12-04).
+Branch: `research/auto-update-rollout` (merged); implementation on
+`feat/auto-update`.
 
 This page turns the four known release blockers into owner actions. It does not
 replace the canonical instructions:
@@ -21,9 +22,9 @@ replace the canonical instructions:
 
 ## Release gate
 
-Do not ship the updater until all four blockers are closed. The current build
-fails closed, which is the correct behavior, but it also means a release cannot
-demonstrate a real update.
+All four blockers are closed. The table below records the state before
+implementation and stays as an audit trail; the resolution is recorded in the
+next section.
 
 | # | Blocker | Current evidence | Owner action | Where |
 |---|---|---|---|---|
@@ -37,10 +38,23 @@ The bump and release happen on `feat/auto-update` only after all four blockers
 close and the parent branch merges to `main`. This child branch remains
 documentation-only.
 
-## Current state snapshot
+## Resolution
+
+| # | Blocker | Resolution | Evidence |
+|---|---|---|---|
+| 1 | Empty update key | Pinned key `pocket-update-2026-01` with the raw 32-byte Ed25519 public key. Private key is outside the repository in `~/.pocket-keys`. | `UpdateKeysTest` accepts the real signature and rejects a wrong key; the signed feed verifies. |
+| 2 | Missing feed | `update-feed` prerelease with signed `stable.json`; serial `2` points at the tested v1.8 APK. | Published feed is byte-identical, 678-byte payload, 64-byte signature, HTTP 200. |
+| 3 | Untested install | Tested v1.7 updater build (8) → v1.8 (9) on `emulator-5554`, including cancel and retry. | Installer dialog appeared; data (`₹123.45` Food) survived; Settings shows 1.8; **Pocket updated** notification posted. |
+| 4 | Hardcoded signing | Moved to `POCKET_RELEASE_*` Gradle properties/environment values. | Missing values fail `:app:packageRelease`; certificate SHA-256 matches v1.7. |
+
+The tested APK is reused for the final v1.8 release, so the published bytes and
+the end-to-end evidence stay identical. The stable feed is republished with a
+higher serial after the final release points at the `v1.8` asset.
+
+## Pre-implementation state snapshot
 
 Snapshot taken before implementation and before this child merged into the
-parent; use the PR evidence for the final state.
+parent; the Resolution section above records the final result.
 
 | Check | Result |
 |---|---|
