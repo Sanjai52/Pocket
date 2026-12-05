@@ -102,8 +102,16 @@ checksum verification, upgrades, and troubleshooting, see
 
 ## Release
 
-Release builds are signed with `app/pocket-release.jks` (configured in
-`app/build.gradle.kts`):
+Release builds use the protected `pocket-release.jks` keystore. The keystore
+is not committed. Set these four values in `~/.gradle/gradle.properties` or the
+environment before building:
+
+- `POCKET_RELEASE_STORE_FILE`
+- `POCKET_RELEASE_STORE_PASSWORD`
+- `POCKET_RELEASE_KEY_ALIAS`
+- `POCKET_RELEASE_KEY_PASSWORD`
+
+`assembleRelease` fails with a clear message when any value is missing.
 
 ```bash
 ./gradlew assembleRelease
@@ -111,12 +119,14 @@ cp app/build/outputs/apk/release/app-release.apk releases/Pocket-vX.Y-universal.
 ```
 
 New releases use the `-universal` suffix (or an ABI suffix for a split build).
-`Pocket-v1.7-release.apk` keeps its original name. The naming rules and release
-checklist are in [`docs/releases/apk-naming.md`](docs/releases/apk-naming.md).
+v1.8 is the first release under this convention; `Pocket-v1.7-release.apk` keeps
+its historical name. The naming rules and release checklist are in
+[`docs/releases/apk-naming.md`](docs/releases/apk-naming.md).
 
-Current release: `releases/Pocket-v1.7-release.apk` (v1.7, versionCode 8).
-The universal APK is about 34.8 MB because it bundles the ML Kit barcode
-scanner; see `docs/development/apk-size-and-abi-findings.md` for the ABI and size analysis.
+Current release: `Pocket-v1.8-universal.apk` (v1.8, versionCode 9). The
+universal APK is 35,974,862 bytes (~36.0 MB) because it bundles the ML Kit
+barcode scanner; see `docs/development/apk-size-and-abi-findings.md` for the ABI
+and size analysis.
 
 The signed update feed is published separately on the `update-feed` prerelease;
 it is not the repository's latest release. See
@@ -141,7 +151,7 @@ sequence. See `docs/history/chronicles/` for full measurement logs.
 - [Auto-update reference](docs/development/auto-update.md) — signed feed, checks, and runtime behavior
 - [Auto-update design](docs/development/auto-update-design.md) — why check, download, and install are separate
 - [Publishing the update feed](docs/releases/update-feed.md) — release key, signing, publication, and verification
-- `docs/releases/v1.7.md` — current release notes and APK details
+- `docs/releases/v1.8.md` — current release notes and APK details
 - `docs/development/apk-size-and-abi-findings.md` — APK size, ABI evidence, and future options
 - `docs/development/ci-and-git-hooks.md` — GitHub Actions workflow and local hook setup
 - `docs/history/context/` — QR scanner, payment setup, and category test records
