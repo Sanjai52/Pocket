@@ -9,12 +9,13 @@ This is the map for Pocket's documentation. Start with the
 - [Install Pocket](../INSTALL.md) — which APK, checksum, upgrade, troubleshooting
 - [Update Pocket in the app](user/auto-update.md) — in-app check, Wi-Fi
   download, and install confirmation
-- [Latest release notes](releases/v1.7.md) — v1.7 changes and APK details
+- [Latest release notes](releases/v1.8.md) — v1.8 changes and APK details
 - [Project wiki](https://github.com/Sanjai52/Pocket/wiki) — user guide and
   long-form notes
 
 ## Releases
 
+- [v1.8](releases/v1.8.md)
 - [v1.7](releases/v1.7.md)
 - [v1.6](releases/v1.6.md)
 - [APK naming](releases/apk-naming.md)
