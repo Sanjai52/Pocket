@@ -13,8 +13,8 @@ been published; old release links must keep working.
 | Prerelease | `Pocket-v1.8.0-beta.1-universal.apk` |
 | Test build | `Pocket-v1.8.0-test-<short-slug>.apk` |
 
-The current v1.7 release is `Pocket-v1.7-release.apk`. That name is historical;
-the convention above starts with the next release.
+v1.8 is the first release to use the convention above. The v1.7 release is
+`Pocket-v1.7-release.apk`; that name is historical and stays unchanged.
 
 ## Rules
 
@@ -48,8 +48,8 @@ the convention above starts with the next release.
 - **`armeabi-v7a`** is for older 32-bit ARM phones.
 - **`x86` / `x86_64`** are mainly for emulators and rare Intel devices.
 
-The current universal APK is about 34.8 MB because it bundles the ML Kit
-barcode scanner. See
+The v1.8 universal APK is 35,974,862 bytes (~36.0 MB) because it bundles the
+ML Kit barcode scanner. See
 [`../development/apk-size-and-abi-findings.md`](../development/apk-size-and-abi-findings.md) for the
 ABI and size evidence.
 
